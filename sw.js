@@ -1,4 +1,4 @@
-const VERSION = "0.64";
+const VERSION = "0.65";
 const CACHE_NAME = "oyuncak-toplama-" + VERSION;
 
 self.addEventListener("install", (event) => {

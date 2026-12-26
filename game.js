@@ -1,6 +1,6 @@
 (() => {
   // Sürüm 0.1 ile başlar; 0.2 … 0.99 sonrası 1.0 olur.
-  const GAME_VERSION = window.__OT_VERSION || "0.64";
+  const GAME_VERSION = window.__OT_VERSION || "0.65";
 
   const MAX_CODE = 6;
   const STEP_MS = 420;
@@ -15,170 +15,27 @@
     return Math.floor(boardSize().rows / 2);
   }
 
+  // look: baş çizimi, outfit: "pants" ya da uzun elbise. Kıyafetlerin hepsi uzun kollu.
   const CHARACTERS = [
-    {
-      id: "elif",
-      name: "Elif",
-      sub: "Pembe fiyonklu",
-      emoji: "👧",
-      color: "#ffd6e0",
-      skin: "#f6d7b0",
-      hair: "#5c3317",
-      clothes: "#ff8fab",
-      legs: "#c73462",
-    },
-    {
-      id: "can",
-      name: "Can",
-      sub: "Neşeli kahraman",
-      emoji: "👦",
-      color: "#d0ebff",
-      skin: "#efc9a0",
-      hair: "#3d2b1f",
-      clothes: "#4dabf7",
-      legs: "#1c7ed6",
-    },
-    {
-      id: "lila",
-      name: "Lila",
-      sub: "Çiçekli saçlı",
-      emoji: "👩",
-      color: "#e5dbff",
-      skin: "#f3c9a3",
-      hair: "#6d4c9a",
-      clothes: "#9775fa",
-      legs: "#7048e8",
-    },
-    {
-      id: "karamel",
-      name: "Karamel",
-      sub: "Minik patili",
-      emoji: "🐱",
-      color: "#ffe8cc",
-      skin: "#e09f3e",
-      hair: "#e09f3e",
-      clothes: "#f4a261",
-      legs: "#e09f3e",
-    },
-    {
-      id: "ece",
-      name: "Ece",
-      sub: "Kızıl örgülü",
-      emoji: "🧡",
-      color: "#ffe0c2",
-      skin: "#f8d4b8",
-      hair: "#d9480f",
-      clothes: "#ffd43b",
-      legs: "#f59f00",
-    },
-    {
-      id: "deniz",
-      name: "Deniz",
-      sub: "Dalgalı saçlı",
-      emoji: "🌊",
-      color: "#c5f6fa",
-      skin: "#efc9a0",
-      hair: "#0b7285",
-      clothes: "#22b8cf",
-      legs: "#0c8599",
-    },
-    {
-      id: "pamuk",
-      name: "Pamuk",
-      sub: "Beyaz tavşan",
-      emoji: "🐰",
-      color: "#fff0f6",
-      skin: "#fff8f0",
-      hair: "#fff8f0",
-      clothes: "#ffdeeb",
-      legs: "#fcc2d7",
-    },
-    {
-      id: "nane",
-      name: "Nane",
-      sub: "Nane yeşilli",
-      emoji: "🌿",
-      color: "#d3f9d8",
-      skin: "#f6d7b0",
-      hair: "#2b8a3e",
-      clothes: "#69db7c",
-      legs: "#37b24d",
-    },
+    { id: "elif", name: "Elif", sub: "Pembe fiyonklu", look: "pig", color: "#ffd6e0", skin: "#f9dcc0", hair: "#6b3f22", clothes: "#ff8fab", accent: "#ffe3ec", legs: "#c73462" },
+    { id: "can", name: "Can", sub: "Neşeli yardımcı", look: "short", outfit: "pants", color: "#d0ebff", skin: "#f3cfa8", hair: "#3d2b1f", clothes: "#4dabf7", accent: "#d0ebff", pants: "#3b5b8c", legs: "#e8590c" },
+    { id: "lila", name: "Lila", sub: "Çiçekli başörtülü", look: "scarf", color: "#e5dbff", skin: "#f6d3b0", hair: "#5c3317", scarf: "#c8b6ff", clothes: "#9775fa", accent: "#ffe066", legs: "#6741d9" },
+    { id: "karamel", name: "Karamel", sub: "Minik kedi", look: "cat", outfit: "pants", color: "#ffe8cc", skin: "#f0b35e", hair: "#f0b35e", clothes: "#ff922b", accent: "#ffe8cc", pants: "#a9714b", legs: "#7a4b2a" },
+    { id: "ece", name: "Ece", sub: "Uzun örgülü", look: "braid", color: "#fff0c2", skin: "#fbdcc4", hair: "#c2571a", clothes: "#ffd43b", accent: "#ff8787", legs: "#e67700" },
+    { id: "deniz", name: "Deniz", sub: "Dalgalı saçlı", look: "wavy", outfit: "pants", color: "#c5f6fa", skin: "#efc9a0", hair: "#7a4b2a", clothes: "#22b8cf", accent: "#ffffff", pants: "#0b7285", legs: "#f59f00" },
+    { id: "pamuk", name: "Pamuk", sub: "Beyaz tavşan", look: "bunny", color: "#e3f3ff", skin: "#fffaf5", hair: "#fffaf5", clothes: "#74c0fc", accent: "#ffffff", legs: "#1c7ed6" },
+    { id: "nane", name: "Nane", sub: "Yeşil başörtülü", look: "scarf", color: "#d3f9d8", skin: "#f9dcc0", hair: "#5c3317", scarf: "#8ce99a", clothes: "#40c057", accent: "#fff3bf", legs: "#2b8a3e" },
   ];
 
   const ROOMS = [
-    {
-      id: "yatak",
-      name: "Yatak Odası",
-      emoji: "🛏️",
-      theme: "bedroom",
-      furniture:
-        '<div class="curtain"></div><div class="window"></div><div class="lamp"></div><div class="nightstand"></div><div class="bed"><i></i></div><div class="rug pink"></div>',
-      toys: ["🧸", "🎀", "📚", "🧦", "🎈", "👗", "🪀", "👠", "🌙", "🧴", "👛", "🧸"],
-    },
-    {
-      id: "oyun",
-      name: "Oyun Odası",
-      emoji: "🎲",
-      theme: "playroom",
-      furniture:
-        '<div class="window"></div><div class="shelf"></div><div class="tent"></div><div class="blocks"></div><div class="rug mint"></div>',
-      toys: ["🚗", "🧩", "🎨", "🤖", "🦄", "🚂", "🧱", "🪀", "🎯", "🎪", "🎲", "🪁"],
-    },
-    {
-      id: "salon",
-      name: "Salon",
-      emoji: "🛋️",
-      theme: "living",
-      furniture:
-        '<div class="window"></div><div class="tv"></div><div class="sofa"></div><div class="floor-lamp"></div><div class="rug lilac"></div>',
-      toys: ["📚", "🖍️", "🧸", "⚽", "🎧", "🧩", "🎀", "🪀", "📱", "🌵", "🎮", "📷"],
-    },
-    {
-      id: "bahce",
-      name: "Bahçe",
-      emoji: "🌳",
-      theme: "garden",
-      furniture:
-        '<div class="sun"></div><div class="cloud-deco"></div><div class="tree"></div><div class="flowerbed"></div><div class="fence"></div><div class="sandbox"></div>',
-      toys: ["⚽", "🪁", "🚲", "🪣", "🦋", "🏐", "🌸", "🧸", "🫧", "🌻", "🐛", "🪴"],
-    },
-    {
-      id: "mutfak",
-      name: "Mutfak",
-      emoji: "🍳",
-      theme: "kitchen",
-      furniture:
-        '<div class="fridge"></div><div class="stove"></div><div class="kitchen-table"></div><div class="cabinets"></div>',
-      toys: ["🍎", "🍌", "🧁", "🍪", "🥄", "🥣", "🧸", "🥕", "🥛", "🍞", "🍇", "🍩"],
-    },
-    {
-      id: "banyo",
-      name: "Banyo",
-      emoji: "🛁",
-      theme: "bath",
-      furniture:
-        '<div class="tiles"></div><div class="tub"></div><div class="sink"></div><div class="mirror"></div><div class="towel"></div>',
-      toys: ["🦆", "🫧", "🧴", "🧼", "🧸", "🚤", "🐚", "🪥", "🚿", "🐠", "💜", "🎀"],
-    },
-    {
-      id: "plaj",
-      name: "Plaj",
-      emoji: "🏖️",
-      theme: "beach",
-      furniture:
-        '<div class="sky-band"></div><div class="sun"></div><div class="water"></div><div class="umbrella"></div><div class="castle"></div>',
-      toys: ["🐚", "🏐", "🪣", "🧸", "🍦", "🕶️", "🪁", "🐠", "🏖️", "🦋", "🌸", "🫧"],
-    },
-    {
-      id: "atolye",
-      name: "Atölye",
-      emoji: "🛠️",
-      theme: "workshop",
-      furniture:
-        '<div class="workbench"></div><div class="toolbox"></div><div class="pegboard"></div><div class="stool"></div>',
-      toys: ["🚂", "🧱", "🚗", "🔧", "🧸", "🎨", "🪵", "⚙️", "🪁", "🤖", "🪀", "🎯"],
-    },
+    { id: "yatak", name: "Yatak Odası", emoji: "🛏️", theme: "bedroom", toys: ["🧸", "🎀", "📚", "🧦", "🎈", "👗", "🪀", "🧩", "🌙", "🧴", "👛", "🧣"] },
+    { id: "oyun", name: "Oyun Odası", emoji: "🧩", theme: "playroom", toys: ["🚗", "🧩", "🎨", "🤖", "🐴", "🚂", "🧱", "🪀", "🏀", "🛴", "🧸", "🪁"] },
+    { id: "salon", name: "Salon", emoji: "🛋️", theme: "living", toys: ["📚", "🖍️", "🧸", "⚽", "🧶", "🧩", "🎀", "🪀", "✏️", "🪴", "🚗", "🎨"] },
+    { id: "bahce", name: "Bahçe", emoji: "🌳", theme: "garden", toys: ["⚽", "🪁", "🚲", "🪣", "🌷", "🏐", "🌸", "🧸", "🫧", "🌻", "🛴", "🪴"] },
+    { id: "mutfak", name: "Mutfak", emoji: "🍳", theme: "kitchen", toys: ["🍎", "🍌", "🧁", "🍪", "🥄", "🥣", "🧸", "🥕", "🥛", "🍞", "🍓", "🍩"] },
+    { id: "banyo", name: "Banyo", emoji: "🛁", theme: "bath", toys: ["🦆", "🫧", "🧴", "🧼", "🧸", "🚤", "🐚", "🪥", "🧽", "🐠", "🪣", "🎀"] },
+    { id: "plaj", name: "Plaj", emoji: "🏖️", theme: "beach", toys: ["🐚", "🏐", "🪣", "🧸", "🍦", "👒", "🪁", "🐠", "⛵", "⚽", "🐢", "🫧"] },
+    { id: "atolye", name: "Atölye", emoji: "🛠️", theme: "workshop", toys: ["🚂", "🧱", "🚗", "🔧", "🧸", "🎨", "🪵", "⚙️", "🪁", "🤖", "🪀", "📏"] },
   ];
 
   const BASKETS = [
@@ -212,7 +69,7 @@
     zor: { delay: 350, mistake: 0, stepMs: 260, label: "Zor" },
   };
 
-  const CHEERS = ["Aferin!", "Süper!", "Harika!", "Bravo!", "Yaşasın!", "Çok güzel!"];
+  const CHEERS = ["Maşallah!", "Aferin!", "Harika!", "Tebrikler!", "Ne güzel!", "Çok güzel!"];
   const DRESS_CHEERS = ["Çok şık!", "Harika kombin!", "Aferin!", "Ne güzel!", "Masal gibi!", "İşte bu!"];
 
   const DOLLS = [
@@ -309,39 +166,220 @@
     { id: "#495057", name: "Gri" },
   ];
 
-  const ACTOR_HTML = `
-    <div class="char-fit">
-    <div class="char-shadow"></div>
-    <div class="char-figure">
-      <div class="char-hair-back"></div>
-      <div class="char-ear left"></div>
-      <div class="char-ear right"></div>
-      <div class="char-head">
-        <div class="char-blush left"></div>
-        <div class="char-blush right"></div>
-        <div class="char-eye left"><i></i></div>
-        <div class="char-eye right"><i></i></div>
-        <div class="char-nose"></div>
-        <div class="char-smile"></div>
-        <div class="char-bow"></div>
-      </div>
-      <div class="char-hair-front"></div>
-      <div class="char-body">
-        <div class="char-arm left"></div>
-        <div class="char-arm right"></div>
-        <div class="char-basket">
-          <div class="basket-handle"></div>
-          <div class="basket-body"><span class="basket-peek"></span></div>
-        </div>
-      </div>
-      <div class="char-legs">
-        <div class="char-leg left"></div>
-        <div class="char-leg right"></div>
-      </div>
-    </div>
-    <div class="char-label"></div>
-    </div>
-  `;
+  // Oyuncak toplama çizimleri: karakterler örtülü ve uzun kollu, odalar tek SVG şerit.
+  const LINE = "#5b4032";
+  const line = (w = 2) => `stroke="${LINE}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+
+  function charHairBack(c) {
+    const f = `fill="${c.hair}" ${line()}`;
+    if (c.look === "pig") {
+      return `<path d="M32 58 C14 58 12 84 20 98 C30 96 36 78 38 66Z" ${f}/>
+        <path d="M88 58 C106 58 108 84 100 98 C90 96 84 78 82 66Z" ${f}/>`;
+    }
+    if (c.look === "braid") {
+      return [28, 92]
+        .map(
+          (x) =>
+            [72, 82, 92, 102].map((y) => `<ellipse cx="${x}" cy="${y}" rx="7.5" ry="6.5" ${f}/>`).join("") +
+            `<circle cx="${x}" cy="110" r="4.5" fill="${c.accent}" ${line(1.6)}/>`
+        )
+        .join("");
+    }
+    if (c.look === "scarf") {
+      return `<path d="M30 50 C22 84 28 104 42 108 L78 108 C92 104 98 84 90 50Z" fill="${c.scarf}" ${line()}/>`;
+    }
+    if (c.look === "cat") {
+      return `<path d="M84 142 C112 146 112 116 100 112" fill="none" stroke="${LINE}" stroke-width="11" stroke-linecap="round"/>
+        <path d="M84 142 C112 146 112 116 100 112" fill="none" stroke="${c.skin}" stroke-width="7" stroke-linecap="round"/>
+        <path d="M32 40 L31 12 L54 24Z" fill="${c.skin}" ${line()}/><path d="M88 40 L89 12 L66 24Z" fill="${c.skin}" ${line()}/>
+        <path d="M37 31 L36 20 L46 26Z" fill="#ffc9c9"/><path d="M83 31 L84 20 L74 26Z" fill="#ffc9c9"/>`;
+    }
+    if (c.look === "bunny") {
+      return `<ellipse cx="46" cy="20" rx="8" ry="21" fill="${c.skin}" ${line()} transform="rotate(-9 46 20)"/>
+        <ellipse cx="74" cy="20" rx="8" ry="21" fill="${c.skin}" ${line()} transform="rotate(9 74 20)"/>
+        <ellipse cx="46" cy="20" rx="3.6" ry="14" fill="#ffc2d8" transform="rotate(-9 46 20)"/>
+        <ellipse cx="74" cy="20" rx="3.6" ry="14" fill="#ffc2d8" transform="rotate(9 74 20)"/>`;
+    }
+    return "";
+  }
+
+  function charHairFront(c) {
+    const f = `fill="${c.hair}" ${line()}`;
+    const bow = (x, y, color) => `<path d="M${x} ${y} l-10 -7 v14Z M${x} ${y} l10 -7 v14Z" fill="${color}" ${line(1.6)}/>
+      <circle cx="${x}" cy="${y}" r="3.4" fill="${color}" ${line(1.6)}/>`;
+    if (c.look === "pig") {
+      return `<path d="M29 58 C26 26 44 18 60 18 C76 18 94 26 91 58 C86 48 82 42 76 40 C66 46 50 46 40 40 C36 44 32 50 29 58Z" ${f}/>
+        ${bow(82, 24, "#ff5d8f")}<path d="M22 62 l12 5 M98 62 l-12 5" stroke="${LINE}" stroke-width="8" stroke-linecap="round"/><path d="M22 62 l12 5 M98 62 l-12 5" stroke="#ff5d8f" stroke-width="5" stroke-linecap="round"/>`;
+    }
+    if (c.look === "braid") {
+      return `<path d="M29 60 C25 26 44 18 60 18 C76 18 95 26 91 60 C88 48 78 42 60 34 C42 42 32 48 29 60Z" ${f}/>
+        <path d="M33 34 Q60 14 87 34" fill="none" stroke="${LINE}" stroke-width="8" stroke-linecap="round"/>
+        <path d="M33 34 Q60 14 87 34" fill="none" stroke="${c.accent}" stroke-width="5" stroke-linecap="round"/>`;
+    }
+    if (c.look === "short") {
+      return `<path d="M30 52 C26 26 42 17 60 17 C80 17 94 28 90 52 C87 44 84 40 80 38 C70 42 56 41 46 35 C40 38 33 44 30 52Z" ${f}/>
+        <path d="M56 18 Q58 8 68 9 Q64 13 67 19Z" ${f}/>`;
+    }
+    if (c.look === "wavy") {
+      return `<path d="M29 56 C22 44 28 30 36 28 C38 18 50 16 56 19 C64 13 76 17 79 24 C90 25 97 40 91 56 C88 46 84 44 80 42 C74 46 70 40 66 38 C60 45 54 42 50 38 C44 45 34 44 29 56Z" ${f}/>`;
+    }
+    if (c.look === "scarf") {
+      const dots = [[36, 40], [47, 26], [62, 22], [76, 28], [86, 42], [31, 64], [89, 64]]
+        .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${c.accent}"/><circle cx="${x}" cy="${y}" r="1" fill="#fff"/>`)
+        .join("");
+      return `<path fill-rule="evenodd" d="M60 14 C36 14 26 34 27 56 C28 78 42 92 60 92 C78 92 92 78 93 56 C94 34 84 14 60 14Z
+          M60 31 C74 31 83 42 83 55 C83 70 73 81 60 81 C47 81 37 70 37 55 C37 42 46 31 60 31Z" fill="${c.scarf}" ${line()}/>
+        <path d="M44 86 Q60 100 76 86 L82 106 Q60 116 38 106Z" fill="${c.scarf}" ${line()}/>
+        <path d="M52 94 Q60 102 70 94" fill="none" stroke="${LINE}" stroke-width="1.5" opacity=".45"/>${dots}`;
+    }
+    return "";
+  }
+
+  function charFaceArt(c) {
+    const animal = c.look === "cat" || c.look === "bunny";
+    const eye = (x) => `<ellipse cx="${x}" cy="56" rx="4.8" ry="6.2" fill="#3d2b1f"/>
+      <circle cx="${x + 1.6}" cy="53.4" r="1.9" fill="#fff"/><circle cx="${x - 1.4}" cy="58.6" r="1" fill="#fff" opacity=".8"/>`;
+    const ears = animal || c.look === "scarf" || c.look === "pig"
+      ? ""
+      : `<circle cx="29" cy="58" r="6" fill="${c.skin}" ${line()}/><circle cx="91" cy="58" r="6" fill="${c.skin}" ${line()}/>`;
+    const whiskers = c.look === "cat"
+      ? `<path d="M34 64 L22 61 M34 69 L23 71 M86 64 L98 61 M86 69 L97 71" ${line(1.5)}/>`
+      : "";
+    const nose = animal
+      ? `<path d="M56.5 63 h7 l-3.5 4Z" fill="#ff8787" ${line(1.2)}/>`
+      : `<path d="M58 64 Q60 66 62 64" fill="none" stroke="#c98a6b" stroke-width="1.8" stroke-linecap="round"/>`;
+    return `${ears}<ellipse cx="60" cy="54" rx="32" ry="31" fill="${c.skin}" ${line()}/>
+      <ellipse cx="42" cy="67" rx="6" ry="4" fill="#ff8fab" opacity=".55"/><ellipse cx="78" cy="67" rx="6" ry="4" fill="#ff8fab" opacity=".55"/>
+      ${eye(48)}${eye(72)}${nose}
+      <path class="char-smile" d="M53 70 Q60 78 67 70" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>${whiskers}`;
+  }
+
+  function charSvg(c, basket = null, mirror = false, peek = "") {
+    const hand = c.skin;
+    const shoe = c.legs;
+    const arm = (d, w = 12) => `<path d="${d}" fill="none" stroke="${LINE}" stroke-width="${w + 4}" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="${c.clothes}" stroke-width="${w}" stroke-linecap="round"/>`;
+    const feet = `<ellipse cx="47" cy="164" rx="11" ry="6.5" fill="${shoe}" ${line()}/><ellipse cx="73" cy="164" rx="11" ry="6.5" fill="${shoe}" ${line()}/>`;
+    const lower = c.outfit === "pants"
+      ? `${feet}<path d="M42 118 L40 160 L56 160 L60 134 L64 160 L80 160 L78 118Z" fill="${c.pants}" ${line()}/>
+        <path d="M44 88 Q60 80 76 88 L80 128 Q60 134 40 128Z" fill="${c.clothes}" ${line()}/>
+        <path d="M42 108 Q60 114 78 108 M41 118 Q60 124 79 118" fill="none" stroke="${c.accent}" stroke-width="4"/>`
+      : `${feet}<path d="M45 88 Q60 80 75 88 L92 155 Q60 167 28 155Z" fill="${c.clothes}" ${line()}/>
+        <path d="M31 146 Q60 157 89 146" fill="none" stroke="${c.accent}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M41 112 Q60 119 79 112" fill="none" stroke="${c.accent}" stroke-width="4" stroke-linecap="round"/>`;
+    const collar = c.look === "scarf"
+      ? ""
+      : `<path d="M46 87 Q60 100 74 87 Q60 80 46 87Z" fill="#fff" ${line(1.6)}/>`;
+    const carry = basket
+      ? `<g class="char-basket"><path d="M82 130 Q82 108 97 108 Q112 108 112 130" fill="none" stroke="${LINE}" stroke-width="6"/>
+          <path d="M82 130 Q82 108 97 108 Q112 108 112 130" fill="none" stroke="${basket.rim}" stroke-width="3"/>
+          <g ${mirror ? 'transform="translate(194 0) scale(-1 1)"' : ""}><text class="basket-peek" x="97" y="133" text-anchor="middle" font-size="19">${peek}</text></g>
+          <path d="M78 128 H116 L111 149 Q97 154 83 149Z" fill="${basket.color}" ${line()}/>
+          <path d="M80 136 H114 M82 143 H112" stroke="${basket.rim}" stroke-width="1.8" opacity=".6"/>
+          <rect x="76" y="125" width="42" height="6" rx="3" fill="${basket.rim}" ${line(1.6)}/></g>
+        <circle cx="96" cy="109" r="6" fill="${hand}" ${line()}/>`
+      : `<circle cx="94" cy="122" r="6" fill="${hand}" ${line()}/>`;
+    const armR = basket ? "M75 95 Q86 98 92 106" : "M75 95 Q88 102 92 116";
+    return `<svg class="char-svg" viewBox="0 0 120 174" aria-hidden="true" focusable="false">
+      <g ${mirror ? 'transform="translate(120 0) scale(-1 1)"' : ""}>
+        ${charHairBack(c)}${lower}
+        <circle cx="26" cy="122" r="6" fill="${hand}" ${line()}/>${arm("M45 95 Q32 102 28 116")}${arm(armR)}
+        ${collar}${charFaceArt(c)}${charHairFront(c)}${carry}
+      </g></svg>`;
+  }
+
+  function faceSvg(c) {
+    const top = c.look === "bunny" ? -4 : 8;
+    return `<svg viewBox="14 ${top} 92 92" aria-hidden="true" focusable="false">${charHairBack(c)}${charFaceArt(c)}${charHairFront(c)}</svg>`;
+  }
+
+  const box = (x, y, w, h, fill, r = 6) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${line(2.5)}/>`;
+
+  function windowArt(x, curtain) {
+    return `${box(x, 22, 120, 84, "#bfe6ff", 8)}<circle cx="${x + 92}" cy="46" r="11" fill="#ffe066"/>
+      <path d="M${x + 60} 22 V106 M${x} 64 H${x + 120}" stroke="#fff" stroke-width="6"/>
+      <path d="M${x - 14} 14 Q${x + 26} 50 ${x - 8} 114 H${x - 24} V14Z M${x + 134} 14 Q${x + 94} 50 ${x + 128} 114 H${x + 144} V14Z" fill="${curtain}" ${line(2.5)}/>
+      <path d="M${x - 30} 14 H${x + 150}" stroke="${LINE}" stroke-width="6" stroke-linecap="round"/>`;
+  }
+
+  // Sekiz köşeli Selçuklu yıldızı
+  function starArt(x, y, r, color) {
+    return `${box(x - r - 12, y - r - 12, r * 2 + 24, r * 2 + 24, "#fffdf8", 8)}
+      <g fill="${color}"><rect x="${x - r * 0.7}" y="${y - r * 0.7}" width="${r * 1.4}" height="${r * 1.4}"/>
+      <rect x="${x - r * 0.7}" y="${y - r * 0.7}" width="${r * 1.4}" height="${r * 1.4}" transform="rotate(45 ${x} ${y})"/></g>
+      <circle cx="${x}" cy="${y}" r="${r * 0.36}" fill="#fff"/>`;
+  }
+
+  function booksArt(x, y, n = 6) {
+    const colors = ["#ff8fab", "#4dabf7", "#ffd43b", "#69db7c", "#b197fc", "#ffa94d"];
+    return Array.from({ length: n }, (_, i) =>
+      box(x + i * 15, y - 30 - (i % 3) * 5, 13, 30 + (i % 3) * 5, colors[i % colors.length], 2)
+    ).join("");
+  }
+
+  const lampArt = (x) => `<path d="M${x} 70 V152 M${x - 18} 155 H${x + 18}" ${line(6)}/>
+    <path d="M${x - 16} 26 H${x + 16} L${x + 30} 70 H${x - 30}Z" fill="#ffe066" ${line(2.5)}/>`;
+  const cloudArt = (x, y) => `<path d="M${x} ${y} q-22 0 -20 -16 q4 -14 20 -10 q8 -20 28 -12 q20 -6 24 12 q18 0 16 14 q-2 12 -18 12Z" fill="#fff"/>`;
+  const treeArt = (x) => `${box(x - 9, 92, 18, 66, "#a9714b", 4)}<circle cx="${x - 26}" cy="72" r="30" fill="#4caf6a" ${line(2.5)}/>
+    <circle cx="${x + 26}" cy="72" r="30" fill="#4caf6a" ${line(2.5)}/><circle cx="${x}" cy="46" r="34" fill="#5fc27c" ${line(2.5)}/>
+    <g fill="#ff6b6b"><circle cx="${x - 24}" cy="76" r="6"/><circle cx="${x + 28}" cy="66" r="6"/><circle cx="${x + 2}" cy="42" r="6"/></g>`;
+
+  const SCENES = {
+    bedroom: () => `${windowArt(400, "#ff9ebd")}${starArt(300, 60, 24, "#f783ac")}
+      ${box(70, 20, 150, 136, "#ffd8a8")}<path d="M145 20 V156" ${line(2.5)}/><circle cx="134" cy="90" r="5" fill="${LINE}"/><circle cx="156" cy="90" r="5" fill="${LINE}"/>
+      ${box(590, 108, 60, 48, "#e8b98a")}<path d="M620 108 V88" ${line(5)}/><path d="M606 58 H634 L644 88 H596Z" fill="#ffe066" ${line(2.5)}/>
+      ${box(680, 44, 26, 112, "#c98a5b", 10)}${box(690, 104, 260, 44, "#fff")}${box(712, 84, 66, 32, "#fffdf8", 14)}
+      <path d="M790 92 H930 Q950 92 950 112 V146 H790Z" fill="#ff9ebd" ${line(2.5)}/><g fill="#fff"><circle cx="820" cy="116" r="6"/><circle cx="860" cy="130" r="6"/><circle cx="900" cy="112" r="6"/></g>
+      ${box(938, 78, 22, 78, "#c98a5b", 10)}`,
+    playroom: () => `<path d="M0 8 Q250 46 500 8 T1000 8" fill="none" ${line(2)}/>
+      ${[60, 150, 240, 330, 420, 580, 670, 760, 850, 940].map((x, i) => `<path d="M${x - 16} ${i < 5 ? 22 : 8} h32 l-16 26Z" fill="${["#ff8fab", "#ffd43b", "#69db7c", "#4dabf7", "#b197fc"][i % 5]}" ${line(2)}/>`).join("")}
+      ${box(70, 60, 230, 96, "#fff3e0")}<path d="M70 108 H300 M146 60 V156 M222 60 V156" ${line(2.5)}/>
+      ${box(82, 82, 52, 24, "#4dabf7")}${box(158, 82, 52, 24, "#ff8fab")}${booksArt(232, 106, 4)}${box(82, 128, 52, 26, "#ffd43b")}${box(158, 128, 52, 26, "#69db7c")}${box(234, 128, 52, 26, "#b197fc")}
+      ${windowArt(430, "#8ce99a")}
+      ${box(620, 122, 34, 34, "#ff6b6b")}${box(658, 122, 34, 34, "#4dabf7")}${box(639, 88, 34, 34, "#ffd43b")}
+      <path d="M830 34 L930 156 H730Z" fill="#ffa94d" ${line(2.5)}/><path d="M830 34 L864 156 H796Z" fill="#fff3e0" ${line(2.5)}/><path d="M830 66 L856 156 H804Z" fill="#7a4b2a"/>`,
+    living: () => `${windowArt(70, "#b197fc")}${lampArt(280)}
+      <path d="M350 92 Q350 74 370 74 H590 Q610 74 610 92 V148 H350Z" fill="#b197fc" ${line(2.5)}/>${box(334, 100, 40, 52, "#c8b6ff", 14)}${box(586, 100, 40, 52, "#c8b6ff", 14)}
+      ${box(374, 114, 212, 30, "#d0bfff", 10)}${box(390, 86, 44, 36, "#ffd43b", 10)}${box(526, 86, 44, 36, "#ff9ebd", 10)}${starArt(480, 34, 18, "#7048e8")}
+      ${box(700, 16, 220, 140, "#c98a5b")}<path d="M700 62 H920 M700 108 H920" ${line(3)}/>${booksArt(712, 60, 6)}${booksArt(800, 106, 7)}
+      <path d="M730 106 q-4 -30 14 -30 q18 0 14 30Z" fill="#69db7c" ${line(2)}/>${box(724, 92, 40, 14, "#e8590c", 3)}${box(716, 122, 80, 30, "#ffe8cc")}${box(820, 122, 80, 30, "#ffe8cc")}`,
+    garden: () => `<circle cx="900" cy="44" r="28" fill="#ffd43b"/><circle cx="900" cy="44" r="38" fill="#ffd43b" opacity=".3"/>${cloudArt(300, 50)}${cloudArt(720, 40)}
+      <path d="M0 130 Q180 84 380 124 T760 116 T1000 120 V160 H0Z" fill="#a5dba0"/>
+      <g fill="#fff8e6" ${line(2)}><rect x="500" y="92" width="96" height="50"/><path d="M508 92 Q512 54 548 50 Q584 54 588 92Z" fill="#7bc8c0"/><path d="M548 50 V38"/>
+      <rect x="610" y="50" width="14" height="92"/><path d="M607 50 L617 22 L627 50Z" fill="#7bc8c0"/><path d="M538 142 V120 Q548 106 558 120 V142Z" fill="#a9714b"/></g>
+      <g fill="#ffe8cc" ${line(2)}>${Array.from({ length: 25 }, (_, i) => `<path d="M${i * 41 + 4} 160 V122 l11 -10 l11 10 V160Z"/>`).join("")}</g><path d="M0 140 H1000" stroke="#e8b98a" stroke-width="7"/>
+      ${treeArt(120)}${treeArt(800)}`,
+    kitchen: () => `${box(60, 14, 110, 142, "#d0ebff", 12)}<path d="M60 64 H170 M78 36 V52 M78 78 V108" ${line(4)}/>
+      ${box(210, 14, 260, 40, "#ffc078")}<path d="M297 14 V54 M383 14 V54" ${line(2.5)}/>
+      ${box(200, 92, 280, 64, "#ffe8cc")}${box(192, 84, 296, 12, "#c98a5b", 4)}${box(300, 102, 90, 50, "#868e96")}${box(312, 116, 66, 28, "#ffd43b")}
+      <path d="M318 84 V66 H372 V84Z" fill="#ff6b6b" ${line(2.5)}/><path d="M314 66 H376 M345 66 V58" ${line(4)}/>
+      ${windowArt(550, "#ffd43b")}
+      <path d="M770 108 V156 M930 108 V156" ${line(9)}/>${box(748, 96, 204, 14, "#c98a5b", 6)}
+      <path d="M810 78 H890 Q886 96 850 96 Q814 96 810 78Z" fill="#74c0fc" ${line(2.5)}/><g ${line(2)}><circle cx="832" cy="70" r="11" fill="#ff6b6b"/><circle cx="852" cy="66" r="11" fill="#69db7c"/><circle cx="870" cy="71" r="11" fill="#ffa94d"/></g>`,
+    bath: () => `${Array.from({ length: 11 }, (_, i) => `<path d="M${i * 100} 0 V160" stroke="#fff" stroke-width="3" opacity=".7"/>`).join("")}<path d="M0 40 H1000 M0 80 H1000 M0 120 H1000" stroke="#fff" stroke-width="3" opacity=".7"/>
+      <path d="M100 84 H420 Q416 146 370 146 H150 Q104 146 100 84Z" fill="#fff" ${line(2.5)}/>${box(88, 76, 344, 14, "#e7f5ff", 7)}<path d="M150 146 V156 M370 146 V156" ${line(8)}/>
+      <path d="M390 76 V44 Q390 30 374 30 H362" fill="none" ${line(7)}/><g fill="#fff" stroke="#74c0fc" stroke-width="2"><circle cx="160" cy="66" r="14"/><circle cx="188" cy="58" r="18"/><circle cx="222" cy="66" r="14"/><circle cx="254" cy="62" r="11"/></g>
+      <path d="M500 34 H620" ${line(6)}/>${box(516, 34, 40, 74, "#ff9ebd", 4)}${box(566, 34, 40, 60, "#ffe066", 4)}
+      <circle cx="780" cy="44" r="36" fill="#d0ebff" ${line(4)}/><path d="M762 52 L786 26 M780 58 L800 36" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      ${box(700, 110, 160, 46, "#8ce99a")}<path d="M780 110 V156" ${line(2.5)}/><path d="M716 92 H844 Q836 112 780 112 Q724 112 716 92Z" fill="#fff" ${line(2.5)}/>`,
+    beach: () => `<circle cx="900" cy="38" r="26" fill="#ffd43b"/><circle cx="900" cy="38" r="36" fill="#ffd43b" opacity=".3"/>${cloudArt(420, 48)}${cloudArt(120, 40)}
+      <rect y="78" width="1000" height="82" fill="#4dabf7"/><path d="M0 100 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#a5d8ff" stroke-width="5"/>
+      <path d="M560 92 H660 L642 114 H578Z" fill="#c98a5b" ${line(2.5)}/><path d="M608 92 V22 L654 82 H608 M602 34 L570 82 H602Z" fill="#fff" ${line(2.5)}/>
+      <path d="M0 142 Q250 122 500 142 T1000 140 V160 H0Z" fill="#ffe8a3"/>
+      <path d="M240 54 V156" ${line(7)}/><path d="M130 72 Q150 14 240 12 Q330 14 350 72 Q322 58 295 72 Q268 58 240 72 Q212 58 185 72 Q158 58 130 72Z" fill="#ff8fab" ${line(2.5)}/><path d="M185 72 Q194 24 240 12 Q286 24 295 72 Q268 58 240 72 Q212 58 185 72Z" fill="#fff" ${line(2.5)}/>
+      <g fill="#f4c95d" ${line(2.5)}><path d="M770 156 V112 h12 v8 h12 v-8 h12 v8 h12 v-8 h12 V156Z"/><path d="M830 156 V92 h12 v8 h12 v-8 h12 V156Z"/></g><path d="M848 92 V66" ${line(3)}/><path d="M848 66 l24 8 l-24 8Z" fill="#ff6b6b" ${line(2)}/>`,
+    workshop: () => `${box(70, 14, 300, 66, "#ffe0b3")}<g fill="none" ${line(7)}><path d="M110 28 V64 M96 32 H124"/><path d="M170 26 V44"/><path d="M230 28 L250 62"/></g>
+      <path d="M166 44 h8 v22 h-8Z" fill="#ff6b6b" ${line(2)}/><path d="M290 32 H346 L340 58 L296 46Z" fill="#ced4da" ${line(2.5)}/>
+      <path d="M90 108 V156 M350 108 V156" ${line(10)}/>${box(62, 94, 316, 16, "#c98a5b", 5)}${box(110, 72, 44, 22, "#4dabf7", 3)}<circle cx="122" cy="94" r="7" fill="#ffd43b" ${line(2)}/><circle cx="144" cy="94" r="7" fill="#ffd43b" ${line(2)}/>
+      ${windowArt(470, "#ffc078")}
+      ${box(690, 104, 120, 52, "#ff6b6b")}<path d="M720 104 V88 H780 V104" fill="none" ${line(6)}/>${box(738, 118, 24, 14, "#ffe066", 3)}
+      ${box(850, 22, 90, 134, "#ffe8cc")}<path d="M850 66 H940 M850 110 H940" ${line(2.5)}/>${box(862, 40, 28, 24, "#69db7c", 3)}${box(898, 34, 30, 30, "#b197fc", 3)}${box(864, 82, 62, 26, "#74c0fc", 3)}${box(862, 126, 66, 28, "#ffa94d", 3)}`,
+  };
+
+  function sceneHtml(theme) {
+    return `<svg class="scene-svg" viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">${SCENES[theme]()}</svg>`;
+  }
 
   const DOLL_HTML = `
     <div class="doll-frame"></div>
@@ -361,8 +399,8 @@
     sound: localStorage.getItem("ot-sound") !== "off",
     completed: JSON.parse(localStorage.getItem("ot-done") || "[]"),
     vsBot: false,
-    difficulty: localStorage.getItem("ot-diff") || "orta",
-    botToken: null,
+    difficulty: localStorage.getItem("ot-diff") || "kolay",
+    match: 0,
     turn: "p1",
     audio: null,
     run: { p1: null, p2: null },
@@ -443,6 +481,12 @@
 
   function canHomePull() {
     return state.screen === "hub" || state.screen === "home";
+  }
+
+  // Ekran sığmayıp kayıyorsa kaydırma hareketi sayfayı yenilemesin.
+  function pullScreenScrolls() {
+    const el = pullScreenEl();
+    return Boolean(el && el.scrollHeight > el.clientHeight + 2);
   }
 
   function showHomePull(amount, need) {
@@ -753,10 +797,12 @@
         <span class="pick-slot-side">${side}</span>
         <span class="pick-ghost" aria-hidden="true"></span>
         <strong>${who}</strong>
-        <small>Seç</small>
+        <small>${locked ? "Sürpriz" : "Seç"}</small>
       </div>`;
     }
-    const basketNote = p.basket ? `<small>${escapeHtml(p.basket.name)}</small>` : "<small>Değiştir</small>";
+    const basketNote = locked
+      ? "<small>Rakibin</small>"
+      : p.basket ? `<small>${escapeHtml(p.basket.name)}</small>` : "<small>Değiştir</small>";
     return `<div class="pick-slot ${id} filled ${isOn ? "on" : ""} ${locked ? "locked" : ""}" ${editAttr}>
       <span class="pick-slot-side">${side}</span>
       ${miniChar(p.char, p.basket, id === "p2" ? "right" : "left")}
@@ -779,12 +825,7 @@
   }
 
   function miniChar(c, basket, side = "left") {
-    const basketStyle = basket
-      ? `--basket:${basket.color};--basket-rim:${basket.rim};`
-      : "";
-    return `<div class="character portrait ${basket ? "has-basket" : ""}" data-id="${c.id}" data-side="${side}" style="--skin:${c.skin};--hair:${c.hair};--clothes:${c.clothes};--legs:${c.legs};${basketStyle}">
-      ${ACTOR_HTML}
-    </div>`;
+    return `<div class="character portrait">${charSvg(c, basket, side === "right")}</div>`;
   }
 
   function renderCharacters() {
@@ -811,8 +852,8 @@
         ? "1. oyuncu kim?"
         : "2. oyuncu kim?";
     $("char-hint").textContent = state.vsBot
-      ? "Karakterini seç. Soldaki karaktere dokunursan sonra da değiştirebilirsin."
-      : "Karaktere dokunarak seç. Soldaki veya sağdaki oluşuma dokunursan karakteri ve sepeti değişir.";
+      ? "Bir arkadaş seç."
+      : "Dokun ve seç. Değiştirmek için yukarıdaki resme dokun.";
     pickedChips();
   }
 
@@ -829,14 +870,12 @@
           <div class="basket-preview" style="--basket:${b.color}; --basket-rim:${b.rim}">
             <i class="handle"></i>
             <i class="body"></i>
-            <i class="bow"></i>
           </div>
           <strong>${b.name}</strong>
-          <span class="sub">Elde taşınır</span>
         </button>`
     ).join("");
     $("char-title").textContent = `${player.char.name} hangi sepeti alsın?`;
-    $("char-hint").textContent = "Seçtiğin sepet karakterin elinde durur. Oluşuma dokunursan tekrar değiştirebilirsin.";
+    $("char-hint").textContent = "Oyuncakları bu sepete koyacağız.";
     pickedChips();
   }
 
@@ -850,28 +889,12 @@
       const done = state.completed.includes(r.id);
       return `
         <button class="pick-card ${done ? "done" : ""}" type="button" data-room="${r.id}">
-          <div class="avatar" style="background:#fff3e0">${r.emoji}</div>
+          <div class="room-thumb ${r.theme}">${sceneHtml(r.theme)}<span>${r.toys.slice(0, 3).join(" ")}</span></div>
           <strong>${r.name}</strong>
           <span class="sub">${r.toys.length} oyuncak${done ? " · ⭐" : ""}</span>
         </button>`;
     }).join("");
     pickedChips(false);
-  }
-
-  function styleActor(el, player) {
-    const char = player.char;
-    el.dataset.id = char.id;
-    el.style.setProperty("--skin", char.skin);
-    el.style.setProperty("--hair", char.hair);
-    el.style.setProperty("--clothes", char.clothes);
-    el.style.setProperty("--legs", char.legs);
-    if (player.basket) {
-      el.dataset.basket = player.basket.id;
-      el.style.setProperty("--basket", player.basket.color);
-      el.style.setProperty("--basket-rim", player.basket.rim);
-    }
-    el.querySelector(".char-label").textContent = char.name;
-    placeActor(el, player);
   }
 
   function placeActor(el, player) {
@@ -904,6 +927,7 @@
       return;
     }
     stopRuns();
+    state.match += 1;
     const size = boardSize();
     state.cols = size.cols;
     state.rows = size.rows;
@@ -932,13 +956,14 @@
 
     $("play-room-emoji").textContent = room.emoji;
     $("play-room-name").textContent = room.name;
-    $("furniture").innerHTML = room.furniture;
+    $("furniture").innerHTML = sceneHtml(room.theme);
     $("room-stage").className = `room-stage ${room.theme}`;
 
     renderBoard();
     renderDocks();
     updateScoreboard();
     show("play");
+    cheer("Bismillah, başlayalım!", 1600);
   }
 
   function syncCellFit() {
@@ -950,8 +975,18 @@
     if (!cell) return;
     const { width, height } = cell.getBoundingClientRect();
     if (!width || !height) return;
-    const scale = Math.min(width / 58, (height - 4) / 108, 1);
-    stage.style.setProperty("--piece-scale", String(Math.max(0.38, scale)));
+    const scale = Math.min(width / 72, height / 122, 1.25);
+    stage.style.setProperty("--piece-scale", String(Math.max(0.3, scale)));
+  }
+
+  function actorHtml(player) {
+    return `<div id="actor-${player.id}" class="character actor">
+      <div class="char-fit">
+        <div class="char-shadow"></div>
+        <div class="char-figure">${charSvg(player.char, player.basket, player.id === "p2")}</div>
+        <div class="char-label">${escapeHtml(player.char.name)}</div>
+      </div>
+    </div>`;
   }
 
   function renderBoard() {
@@ -973,10 +1008,10 @@
     }
     board.innerHTML = cells.join("");
     $("actors").innerHTML = `
-      <div id="actor-p1" class="character actor" data-side="left">${ACTOR_HTML}</div>
-      <div id="actor-p2" class="character actor" data-side="right">${ACTOR_HTML}</div>`;
-    styleActor($("actor-p1"), state.players.p1);
-    styleActor($("actor-p2"), state.players.p2);
+      ${actorHtml(state.players.p1)}
+      ${actorHtml(state.players.p2)}`;
+    placeActor($("actor-p1"), state.players.p1);
+    placeActor($("actor-p2"), state.players.p2);
     requestAnimationFrame(syncCellFit);
   }
 
@@ -1015,10 +1050,10 @@
       <article class="player-card ${player.id} ${extraClass}">
         ${badge}
         <div class="player-card-top">
-          <span class="player-face" style="background:${player.char.color}">${player.char.emoji}</span>
+          <span class="player-face" style="background:${player.char.color}">${faceSvg(player.char)}</span>
           <div class="player-meta">
             <small>${side}</small>
-            <strong>${player.char.name}</strong>
+            <strong>${escapeHtml(player.char.name)}</strong>
           </div>
           <div class="player-points">
             <b>${count}</b>
@@ -1031,8 +1066,7 @@
 
   function renderDock(playerId) {
     const player = state.players[playerId];
-    const side = playerId === "p1" ? "1. oyuncu" : "2. oyuncu";
-    const keys = "Kaydır veya dokun";
+    const side = state.vsBot ? "Sen" : playerId === "p1" ? "1. oyuncu" : "2. oyuncu";
     const myTurn = state.turn === playerId && !player.running && !state.ended;
     const queue = Array.from({ length: MAX_CODE }, (_, i) => {
       const cmd = player.queue[i];
@@ -1043,24 +1077,25 @@
     const dock = $(`dock-${playerId}`);
     dock.classList.toggle("waiting", !myTurn && !player.running);
     dock.classList.toggle("active-turn", myTurn || player.running);
+    $(`actor-${playerId}`)?.classList.toggle("my-turn", myTurn || player.running);
 
     dock.innerHTML = player.isBot
       ? `
       <p class="dock-side">Bot · ${BOT[state.difficulty].label}</p>
       <div class="code-queue">${queue}</div>
-      <p class="bot-note">${player.running ? "Bot ilerliyor" : myTurn ? "Sıra botta" : "Bekliyor"} · ${countLabel}</p>
+      <p class="bot-note">${player.running ? "Bot topluyor" : myTurn ? "Sıra botta" : "Bekliyor"} · ${countLabel}</p>
       <div class="collected-well" style="--basket:${player.basket?.color || "#fff6ea"}; --basket-rim:${player.basket?.rim || "#d4a574"}">
-        <p class="collected-label">Toplananlar</p>
+        <p class="collected-label">Sepeti · ${player.collected.length}</p>
         ${
           player.collected.length
             ? `<div class="collected-toys">${player.collected
                 .map((t) => `<span>${t.emoji}</span>`)
                 .join("")}</div>`
-            : `<p class="collected-empty">Toplanan oyuncaklar burada</p>`
+            : `<p class="collected-empty">Sepet boş</p>`
         }
       </div>`
       : `
-      <p class="dock-side">${side}${myTurn ? " · sıra sende" : player.running ? " · gidiyor" : " · bekle"}</p>
+      <p class="dock-side">${side}${myTurn ? " · sıra sende" : player.running ? " · topluyor" : " · bekle"}</p>
       <div class="code-queue" data-player="${playerId}">${queue}</div>
       <div class="code-pad" data-player="${playerId}">
         <span class="pad-gap"></span>
@@ -1082,22 +1117,21 @@
         <span class="pad-gap"></span>
       </div>
       <div class="dock-actions">
-        <button type="button" class="run-btn" data-run="${playerId}" ${
+        <button type="button" class="run-btn ${myTurn && player.queue.length === MAX_CODE ? "ready" : ""}" data-run="${playerId}" ${
           !myTurn || player.queue.length !== MAX_CODE ? "disabled" : ""
-        }>▶ Çalıştır (${countLabel})</button>
+        }>▶ Çalıştır <small>${countLabel}</small></button>
         <button type="button" class="erase-btn" data-erase="${playerId}" ${
           !myTurn || player.queue.length === 0 ? "disabled" : ""
         }><span aria-hidden="true">🧽</span> Sil</button>
       </div>
-      <p class="dock-keys">${keys}</p>
       <div class="collected-well" style="--basket:${player.basket?.color || "#fff6ea"}; --basket-rim:${player.basket?.rim || "#d4a574"}">
-        <p class="collected-label">Toplananlar</p>
+        <p class="collected-label">Sepetim · ${player.collected.length}</p>
         ${
           player.collected.length
             ? `<div class="collected-toys">${player.collected
                 .map((t) => `<span>${t.emoji}</span>`)
                 .join("")}</div>`
-            : `<p class="collected-empty">Toplanan oyuncaklar burada</p>`
+            : `<p class="collected-empty">Sepet boş</p>`
         }
       </div>
     `;
@@ -1119,7 +1153,7 @@
       ${playerSummary(a, "", false)}
       <div class="hud-mid">
         <div class="remain-chip">
-          <span>🧸</span>
+          <span aria-hidden="true">🧸</span>
           <b>${left}</b>
           <small>kaldı</small>
         </div>
@@ -1159,7 +1193,6 @@
   }
 
   function stopRuns() {
-    if (state.botToken) state.botToken.cancelled = true;
     ["p1", "p2"].forEach((id) => {
       if (state.run[id]) {
         state.run[id].cancelled = true;
@@ -1256,12 +1289,26 @@
     return path.slice(0, MAX_CODE);
   }
 
+  function canPlayTurn(playerId) {
+    const player = state.players[playerId];
+    return Boolean(
+      player &&
+        !player.running &&
+        !state.ended &&
+        state.screen === "play" &&
+        state.turn === playerId &&
+        $("time-lock").hidden
+    );
+  }
+
   async function playBotTurn() {
-    if (!state.vsBot || state.ended || state.turn !== "p2") return;
+    if (!canPlayTurn("p2") || !state.players.p2.isBot) return;
+    const match = state.match;
     const cfg = BOT[state.difficulty] || BOT.orta;
     renderDocks();
     await wait(cfg.delay);
-    if (state.ended || state.turn !== "p2") return;
+    // Beklerken odadan çıkıldıysa, süre dolduysa ya da yeni tur başladıysa bot oynamaz.
+    if (match !== state.match || !canPlayTurn("p2")) return;
     const plan = botPlan(cfg);
     while (plan.length < MAX_CODE) plan.push(randomStep(state.players.p2.col, state.players.p2.row));
     state.players.p2.queue = plan.slice(0, MAX_CODE);
@@ -1270,8 +1317,7 @@
 
   async function runProgram(playerId) {
     const player = state.players[playerId];
-    if (!player || player.running || player.queue.length !== MAX_CODE || state.ended) return;
-    if (state.turn !== playerId) return;
+    if (!canPlayTurn(playerId) || player.queue.length !== MAX_CODE) return;
 
     const token = { cancelled: false };
     state.run[playerId] = token;
@@ -1300,10 +1346,15 @@
     player.queue = [];
     player.stepIndex = -1;
     player.running = false;
+    // Yarıda kesilen tur sırayı değiştirmez; oda ya kapandı ya da kilit açılınca sürecek.
+    if (token.cancelled) return;
     if (state.run[playerId] === token) state.run[playerId] = null;
     if (!state.ended) {
       state.turn = playerId === "p1" ? "p2" : "p1";
       renderDocks();
+      if (!state.players[state.turn].isBot) {
+        cheer(state.vsBot ? "Sıra sende!" : `Sıra sende ${state.players[state.turn].char.name}!`, 1100);
+      }
       if (state.players[state.turn]?.isBot) playBotTurn();
     }
   }
@@ -1345,7 +1396,7 @@
     }
     setTimeout(() => actor.classList.remove("happy"), 400);
     playCollectSound();
-    cheer(`${player.char.name}: ${toy.emoji}`);
+    cheer(`${CHEERS[Math.floor(Math.random() * CHEERS.length)]} ${toy.emoji}`);
     if (navigator.vibrate) navigator.vibrate(30);
     refreshToys();
     updateScoreboard();
@@ -1354,14 +1405,16 @@
     if (state.toys.length === 0) finishMatch();
   }
 
-  function cheer(text) {
+  function cheer(text, ms = 700) {
     const el = $("cheer");
-    el.textContent = text || CHEERS[Math.floor(Math.random() * CHEERS.length)];
+    el.textContent = text;
+    el.hidden = true;
+    void el.offsetWidth;
     el.hidden = false;
     clearTimeout(cheer._t);
     cheer._t = setTimeout(() => {
       el.hidden = true;
-    }, 700);
+    }, ms);
   }
 
   function finishMatch() {
@@ -1390,43 +1443,45 @@
       if (outcome === "p1") {
         result = "Sen kazandın";
         resultKind = "you";
-        title = `${a.char.name} kazandı!`;
+        title = "Elhamdülillah, oda tertemiz!";
         text = `Sen ${scoreA} oyuncak · Bot ${scoreB} oyuncak`;
         stars = "⭐ ⭐ ⭐";
         celebrate = true;
       } else if (outcome === "p2") {
         result = "Bot kazandı";
         resultKind = "bot";
-        title = `Bot (${b.char.name}) kazandı`;
-        text = `Bot ${scoreB} oyuncak topladı. Sen ${scoreA} topladın.`;
-        stars = "🤖";
+        title = "Oda tertemiz oldu!";
+        text = scoreA
+          ? `Sen de ${scoreA} oyuncak topladın, aferin sana!`
+          : "Bir daha deneyelim, inşallah sen de toplarsın!";
+        stars = "⭐";
         celebrate = false;
       } else {
         result = "Berabere";
         resultKind = "tie";
-        title = "İkiniz de aynı sayıdasınız";
-        text = `Sen ${scoreA} oyuncak · Bot ${scoreB} oyuncak`;
+        title = "Elhamdülillah, oda tertemiz!";
+        text = `İkiniz de aynı sayıda topladınız. Sen ${scoreA} oyuncak · Bot ${scoreB} oyuncak`;
         stars = "⭐ ⭐";
       }
     } else if (outcome === "p1") {
-      result = "1. oyuncu kazandı";
+      result = `${a.char.name} kazandı`;
       resultKind = "you";
-      title = `${a.char.name} kazandı!`;
+      title = "Elhamdülillah, oda tertemiz!";
       text = `${a.char.name} ${scoreA} oyuncak · ${b.char.name} ${scoreB} oyuncak`;
       stars = "⭐ ⭐ ⭐";
       celebrate = true;
     } else if (outcome === "p2") {
-      result = "2. oyuncu kazandı";
+      result = `${b.char.name} kazandı`;
       resultKind = "bot";
-      title = `${b.char.name} kazandı!`;
+      title = "Elhamdülillah, oda tertemiz!";
       text = `${b.char.name} ${scoreB} oyuncak · ${a.char.name} ${scoreA} oyuncak`;
       stars = "⭐ ⭐ ⭐";
       celebrate = true;
     } else {
       result = "Berabere";
       resultKind = "tie";
-      title = "İkiniz de aynı sayıdasınız";
-      text = `${a.char.name} ${scoreA} oyuncak · ${b.char.name} ${scoreB} oyuncak`;
+      title = "Elhamdülillah, oda tertemiz!";
+      text = `İkiniz de aynı sayıda topladınız. ${a.char.name} ${scoreA} oyuncak · ${b.char.name} ${scoreB} oyuncak`;
       stars = "⭐ ⭐";
     }
 
@@ -1465,7 +1520,10 @@
       p1: a.char?.name || "1. oyuncu",
       p2: vsBot ? "Bot" : b.char?.name || "2. oyuncu",
     });
-    setTimeout(() => show("win"), 450);
+    const match = state.match;
+    setTimeout(() => {
+      if (match === state.match && state.screen === "play") show("win");
+    }, 900);
   }
 
   function burstConfetti() {
@@ -1848,7 +1906,11 @@
   }
 
   function unlockPlayTime() {
+    const wasLocked = !$("time-lock").hidden;
     $("time-lock").hidden = true;
+    if (!wasLocked || state.screen !== "play" || state.ended) return;
+    renderDocks();
+    if (state.players[state.turn]?.isBot) playBotTurn();
   }
 
   function tickParent() {
@@ -3653,7 +3715,7 @@
     window.addEventListener(
       "wheel",
       (e) => {
-        if (!canHomePull() || homePull.reloading) return;
+        if (!canHomePull() || homePull.reloading || pullScreenScrolls()) return;
         if (e.target.closest(".account-menu") || document.querySelector(".name-modal:not([hidden])")) return;
         const dy =
           e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
@@ -3678,7 +3740,7 @@
       { passive: false }
     );
     document.addEventListener("pointerdown", (e) => {
-      if (!canHomePull() || homePull.reloading) return;
+      if (!canHomePull() || homePull.reloading || pullScreenScrolls()) return;
       if (document.querySelector(".name-modal:not([hidden])")) return;
       if (e.target.closest("button, a, input, .account-menu, .diff-row")) return;
       homePull.drag = { y: e.clientY, id: e.pointerId };
@@ -3709,6 +3771,7 @@
   }
 
   $("version-badge").textContent = `v${GAME_VERSION}`;
+  $("hub-toys-char").innerHTML = charSvg(CHARACTERS[0], BASKETS[0]);
   updateDiffButtons();
   renderPicks();
   renderRooms();

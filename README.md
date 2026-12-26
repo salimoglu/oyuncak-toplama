@@ -1,11 +1,11 @@
 # Oyuncak Toplama
 
-Sürüm **0.38** — 5 yaşındaki çocuklarla birlikte oynanan iki oyunculu web oyunu. Karakterler kodlama bloklarıyla hareket eder; dağınık odadaki oyuncakları kim daha çok toplarsa o kazanır. Tablet ve bilgisayar tarayıcısında çalışır.
+Sürüm **0.65** — 6 yaşındaki çocuklarla birlikte oynanan iki oyunculu web oyunu. Karakterler kodlama bloklarıyla hareket eder; dağınık odadaki oyuncakları kim daha çok toplarsa o kazanır. Tablet ve bilgisayar tarayıcısında çalışır.
 
 ## Nasıl oynanır?
 
 1. **İsim ve şifre** ile gir (veya **Gmail ile bağlan**). Yoksa **Kayıt ol**.
-2. **İki kişi** veya **Bota karşı** seç (bot zorluğu: kolay, orta, zor — varsayılan orta).
+2. **İki kişi** veya **Bota karşı** seç (bot zorluğu: kolay, orta, zor — varsayılan kolay).
 3. **1. oyuncu** ve **2. oyuncu** için birer karakter ve **sepet** seç (Elif, Can, Lila, Karamel, Ece, Deniz, Pamuk, Nane). Karakterin altındaki isme dokunup adı değiştirebilirsin. Bota karşı oynarken yalnızca kendi karakterini seçersin.
 4. Dağınık bir **oda** seç.
 5. Kendi sıranda oklarla **tam 6 yön** yaz. 6 olmadan karakter ilerlemez.
@@ -17,9 +17,18 @@ Sıra sıra oynanır: önce 1. oyuncu 6 yön yazıp çalıştırır, sonra 2. oy
 - Tablet: sol panel 1. oyuncu, sağ panel 2. oyuncu. Yönleri oka dokunarak veya kaydırarak yaz.
 - Bilgisayar: sıra kimdeyse yön tuşları + `Enter`.
 
+## İçerik ilkeleri
+
+Oyuna yeni karakter, oyuncak veya oda eklerken:
+
+- Çocuk karakterler uzun kollu ve uzun etekli ya da pantolonlu çizilir; başörtülü karakterler de vardır.
+- Zar, nazar boncuğu, topuklu ayakkabı, telefon ve oyun konsolu gibi nesneler oyuncak listesine girmez.
+- Müzik yoktur; yalnızca kısa dokunma ve toplama sesleri çalar.
+- Kaybeden çocuğa da emeği için aferin denir.
+
 ## Sürüm
 
-Şu an: **0.38**
+Şu an: **0.65**
 
 Sürümler `0.1`, `0.2`, … `0.99` gider; sonra `1.0`, ardından `1.1` diye devam eder.
 

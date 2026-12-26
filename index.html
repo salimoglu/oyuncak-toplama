@@ -28,7 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" id="app-css" href="styles.css?v=0.62" />
+    <link rel="stylesheet" id="app-css" href="styles.css?v=0.65" />
   </head>
   <body>
     <div id="app">
@@ -37,7 +37,7 @@
         Geri
       </button>
       <header class="chrome">
-        <div id="version-badge" class="version-badge">v0.62</div>
+        <div id="version-badge" class="version-badge">v0.65</div>
         <div class="chrome-right">
           <div id="time-left" class="time-left" hidden>
             <span class="time-left-icon" aria-hidden="true">⏳</span>
@@ -150,18 +150,13 @@
             <button id="hub-game-toys" class="hub-game" type="button">
               <span class="hub-num">1</span>
               <div class="hub-art scene-toys" aria-hidden="true">
-                <div class="hub-doll">
-                  <i class="hub-hair"></i>
-                  <i class="hub-face"></i>
-                  <i class="hub-body"></i>
-                  <i class="hub-basket"></i>
-                </div>
+                <div id="hub-toys-char" class="hub-char"></div>
                 <span class="hub-float toy-a">🧸</span>
                 <span class="hub-float toy-b">🚗</span>
                 <span class="hub-float toy-c">🎈</span>
               </div>
               <strong>Oyuncak Toplama</strong>
-              <span class="sub">Kodlarla yarış, oyuncakları topla</span>
+              <span class="sub">Yönleri diz, oyuncakları topla</span>
             </button>
             <button id="hub-game-dress" class="hub-game" type="button">
               <span class="hub-num">2</span>
@@ -175,7 +170,7 @@
                 </div>
                 <span class="hub-float toy-a">👒</span>
                 <span class="hub-float toy-b">👜</span>
-                <span class="hub-float toy-c">🧿</span>
+                <span class="hub-float toy-c">🎀</span>
               </div>
               <strong>Çocuk Giydirme</strong>
               <span class="sub">Saç, elbise, ayakkabı, çanta</span>
@@ -191,14 +186,14 @@
         <div class="home-hero">
           <div class="logo-toys" aria-hidden="true">🧸 🚗 🎈 🎨</div>
           <h1>Oyuncak Toplama</h1>
-          <p class="tagline">İki kişi veya bota karşı, kodlarla yarışın!</p>
+          <p class="tagline">Yönleri diz, odayı birlikte toplayalım!</p>
           <div class="home-actions">
             <button id="btn-play" class="big-btn" type="button">İki kişi</button>
             <button id="btn-play-bot" class="ghost-btn" type="button">Bota karşı</button>
             <div id="diff-row" class="diff-row">
               <span>Bot:</span>
-              <button type="button" class="diff-btn" data-diff="kolay">Kolay</button>
-              <button type="button" class="diff-btn on" data-diff="orta">Orta</button>
+              <button type="button" class="diff-btn on" data-diff="kolay">Kolay</button>
+              <button type="button" class="diff-btn" data-diff="orta">Orta</button>
               <button type="button" class="diff-btn" data-diff="zor">Zor</button>
             </div>
           </div>
@@ -232,7 +227,7 @@
 
       <section id="screen-room" class="screen">
         <h2>Hangi oda dağınık?</h2>
-        <p class="hint">Toplanacak odayı seç. En çok toplayan kazanır.</p>
+        <p class="hint">Bir oda seç, oyuncakları sepete toplayalım.</p>
         <div id="room-picked" class="picked-row pick-stage"></div>
         <div id="room-grid" class="card-grid rooms picks"></div>
       </section>
@@ -302,6 +297,7 @@
           <h2 id="win-title">Oda tertemiz!</h2>
           <p id="win-text">En çok toplayan kazandı.</p>
           <div id="win-scores" class="win-scores"></div>
+          <p class="win-hadith">“Temizlik imanın yarısıdır.” <small>Hadis-i şerif</small></p>
           <div class="win-actions">
             <button id="btn-next-room" class="big-btn" type="button">Başka oda</button>
             <button id="btn-replay" class="ghost-btn" type="button">Yeniden oyna</button>
@@ -366,7 +362,7 @@
     </div>
     <script>
       (function () {
-        var CURRENT = "0.62";
+        var CURRENT = "0.65";
         var started = false;
 
         function addScript(src) {
