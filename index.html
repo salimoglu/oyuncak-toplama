@@ -28,7 +28,7 @@
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" id="app-css" href="styles.css?v=0.66" />
+    <link rel="stylesheet" id="app-css" href="styles.css?v=0.67" />
   </head>
   <body>
     <div id="app">
@@ -37,7 +37,7 @@
         Geri
       </button>
       <header class="chrome">
-        <div id="version-badge" class="version-badge">v0.66</div>
+        <div id="version-badge" class="version-badge">v0.67</div>
         <div class="chrome-right">
           <div id="time-left" class="time-left" hidden>
             <span class="time-left-icon" aria-hidden="true">⏳</span>
@@ -328,6 +328,7 @@
         </form>
         <button type="button" id="parent-google" class="ghost-btn google-btn" hidden>Gmail ile onayla</button>
         <p id="parent-pin-error" class="login-error" hidden></p>
+        <button type="button" id="parent-cancel" class="text-btn" hidden>Vazgeç</button>
         <div id="parent-limits" class="parent-limits">
           <button type="button" class="limit-btn" data-limit="15">15 dk</button>
           <button type="button" class="limit-btn" data-limit="30">30 dk</button>
@@ -362,7 +363,7 @@
     </div>
     <script>
       (function () {
-        var CURRENT = "0.66";
+        var CURRENT = "0.67";
         var started = false;
 
         function addScript(src) {

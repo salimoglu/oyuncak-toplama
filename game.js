@@ -1,6 +1,6 @@
 (() => {
   // Sürüm 0.1 ile başlar; 0.2 … 0.99 sonrası 1.0 olur.
-  const GAME_VERSION = window.__OT_VERSION || "0.66";
+  const GAME_VERSION = window.__OT_VERSION || "0.67";
 
   const MAX_CODE = 6;
   const STEP_MS = 420;
@@ -440,6 +440,7 @@
       day: "",
       lastTick: Date.now(),
       verified: false,
+      pendingLimit: null,
     },
   };
 
@@ -1970,17 +1971,26 @@
   }
 
   function renderParentModal() {
-    const gated = timeIsUp() && !state.parent.verified;
+    const gated = !state.parent.verified;
+    const pending = state.parent.pendingLimit;
+    const goal = timeIsUp()
+      ? "Devam etmek"
+      : pending === null
+        ? "Süreyi değiştirmek"
+        : pending
+          ? `Süreyi ${pending} dk yapmak`
+          : "Süreyi kaldırmak";
     const google = state.user?.via === "google";
     $("parent-title").textContent = gated ? "Ebeveyn" : "Süre";
     $("parent-hint").textContent = gated
       ? google
-        ? "Devam etmek için Gmail ile onayla."
-        : "Devam etmek için aile şifresini yaz."
+        ? `${goal} için Gmail ile onayla.`
+        : `${goal} için aile şifresini yaz.`
       : "Bugün ne kadar oynasın?";
     $("parent-user").textContent = state.user?.email || state.user?.name || "";
     $("parent-pin-form").hidden = !gated || google;
     $("parent-google").hidden = !gated || !google;
+    $("parent-cancel").hidden = !gated;
     $("parent-limits").hidden = gated;
     $("parent-actions").hidden = gated;
     document.querySelectorAll(".limit-btn").forEach((btn) => {
@@ -1993,14 +2003,16 @@
     }
   }
 
-  function openParentModal() {
+  // Süre her zaman şifreyle değişir. pending: hesap menüsünde seçilen dakika.
+  function openParentModal(pending = null) {
     if (!state.user) {
       show("login");
       return;
     }
     playTapSound();
     closeAccountMenu();
-    state.parent.verified = !timeIsUp();
+    state.parent.verified = false;
+    state.parent.pendingLimit = pending;
     renderParentModal();
     $("parent-modal").hidden = false;
   }
@@ -2009,7 +2021,23 @@
     closeParentModal();
   }
 
+  function parentVerified() {
+    // Onay beklerken pencere kapatıldıysa sayılmaz.
+    if ($("parent-modal").hidden) return;
+    const pending = state.parent.pendingLimit;
+    state.parent.verified = true;
+    state.parent.pendingLimit = null;
+    if (pending === null) {
+      playTapSound();
+      renderParentModal();
+      return;
+    }
+    setParentLimit(pending);
+    closeParentModal();
+  }
+
   function setParentLimit(minutes) {
+    if (!state.parent.verified) return;
     const wasLocked = !$("time-lock").hidden;
     state.parent.limit = minutes;
     saveParent();
@@ -2031,6 +2059,8 @@
 
   function closeParentModal() {
     state.parent.verified = false;
+    state.parent.pendingLimit = null;
+    $("parent-pin").value = "";
     setParentPinError("");
     $("parent-modal").hidden = true;
     if (timeIsUp()) lockPlayTime();
@@ -2073,10 +2103,8 @@
     setParentPinError("");
     try {
       await verifyParentPassword($("parent-pin").value);
-      state.parent.verified = true;
       $("parent-pin").value = "";
-      playTapSound();
-      renderParentModal();
+      parentVerified();
     } catch (err) {
       setParentPinError(err.message || "Şifre uyuşmadı.");
     }
@@ -2096,9 +2124,7 @@
         const cred = await firebase.auth().signInWithPopup(provider);
         if (cred.user.uid !== state.user.id) throw new Error("Başka bir Gmail seçildi.");
       }
-      state.parent.verified = true;
-      playTapSound();
-      renderParentModal();
+      parentVerified();
     } catch (err) {
       setParentPinError(friendlyAuthError(err));
     } finally {
@@ -3474,8 +3500,9 @@
     });
     $("btn-play").addEventListener("click", () => beginPlay(false));
     $("btn-play-bot").addEventListener("click", () => beginPlay(true));
-    $("btn-parent-play").addEventListener("click", openParentModal);
-    $("btn-parent-lock").addEventListener("click", openParentModal);
+    $("btn-parent-play").addEventListener("click", () => openParentModal());
+    $("btn-parent-lock").addEventListener("click", () => openParentModal());
+    $("parent-cancel").addEventListener("click", closeParentModal);
     $("parent-ok").addEventListener("click", confirmParentModal);
     $("parent-pin-form").addEventListener("submit", submitParentPin);
     $("parent-google").addEventListener("click", confirmParentGoogle);
@@ -3496,7 +3523,9 @@
       const btn = e.target.closest("[data-limit]");
       if (!btn) return;
       e.stopPropagation();
-      setParentLimit(Number(btn.dataset.limit));
+      const minutes = Number(btn.dataset.limit);
+      if (minutes === state.parent.limit) closeAccountMenu();
+      else openParentModal(minutes);
     });
     $("btn-account-logout").addEventListener("click", logoutUser);
     $("account-photo").addEventListener("error", () => {
