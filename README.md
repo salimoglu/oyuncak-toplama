@@ -1,6 +1,6 @@
 # Oyuncak Toplama
 
-Sürüm **0.65** — 6 yaşındaki çocuklarla birlikte oynanan iki oyunculu web oyunu. Karakterler kodlama bloklarıyla hareket eder; dağınık odadaki oyuncakları kim daha çok toplarsa o kazanır. Tablet ve bilgisayar tarayıcısında çalışır.
+Sürüm **0.66** — 6 yaşındaki çocuklarla birlikte oynanan iki oyunculu web oyunu. Karakterler kodlama bloklarıyla hareket eder; dağınık odadaki oyuncakları kim daha çok toplarsa o kazanır. Tablet ve bilgisayar tarayıcısında çalışır.
 
 ## Nasıl oynanır?
 
@@ -22,13 +22,14 @@ Sıra sıra oynanır: önce 1. oyuncu 6 yön yazıp çalıştırır, sonra 2. oy
 Oyuna yeni karakter, oyuncak veya oda eklerken:
 
 - Çocuk karakterler uzun kollu ve uzun etekli ya da pantolonlu çizilir; başörtülü karakterler de vardır.
+- Giydirme oyununda da aynı ölçü geçerlidir; kız ve erkek kıyafetleri ayrıdır (`DRESS_ITEMS` içinde `only`), en sade hâl bile tam giyiniktir.
 - Zar, nazar boncuğu, topuklu ayakkabı, telefon ve oyun konsolu gibi nesneler oyuncak listesine girmez.
 - Müzik yoktur; yalnızca kısa dokunma ve toplama sesleri çalar.
 - Kaybeden çocuğa da emeği için aferin denir.
 
 ## Sürüm
 
-Şu an: **0.65**
+Şu an: **0.66**
 
 Sürümler `0.1`, `0.2`, … `0.99` gider; sonra `1.0`, ardından `1.1` diye devam eder.
 

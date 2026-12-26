@@ -1,6 +1,6 @@
 (() => {
   // Sürüm 0.1 ile başlar; 0.2 … 0.99 sonrası 1.0 olur.
-  const GAME_VERSION = window.__OT_VERSION || "0.65";
+  const GAME_VERSION = window.__OT_VERSION || "0.66";
 
   const MAX_CODE = 6;
   const STEP_MS = 420;
@@ -70,51 +70,68 @@
   };
 
   const CHEERS = ["Maşallah!", "Aferin!", "Harika!", "Tebrikler!", "Ne güzel!", "Çok güzel!"];
-  const DRESS_CHEERS = ["Çok şık!", "Harika kombin!", "Aferin!", "Ne güzel!", "Masal gibi!", "İşte bu!"];
+  const DRESS_CHEERS = ["Maşallah!", "Çok yakıştı!", "Aferin!", "Ne güzel!", "Çok şık!", "Ne hoş oldu!"];
 
+  // Giydirme çocukları. Kız ve erkek kıyafetleri ayrı; hepsi uzun kollu ve uzun boylu.
   const DOLLS = [
-    { id: "elif", name: "Elif", skin: "#f6d7b0", hair: "#5c3317", onesie: "#ffb3c6", hairStyle: "pig" },
-    { id: "can", name: "Can", skin: "#efc9a0", hair: "#3d2b1f", onesie: "#74c0fc", hairStyle: "short" },
-    { id: "lila", name: "Lila", skin: "#f3c9a3", hair: "#6d4c9a", onesie: "#d0bfff", hairStyle: "long" },
-    { id: "ece", name: "Ece", skin: "#f8d4b8", hair: "#d9480f", onesie: "#ffe066", hairStyle: "braid" },
-    { id: "deniz", name: "Deniz", skin: "#efc9a0", hair: "#0b7285", onesie: "#99e9f2", hairStyle: "bangs" },
-    { id: "nane", name: "Nane", skin: "#f6d7b0", hair: "#2b8a3e", onesie: "#8ce99a", hairStyle: "bun" },
+    { id: "elif", name: "Elif", kind: "girl", skin: "#f9dcc0", hair: "#6b3f22", onesie: "#ff9db8", hairStyle: "pig" },
+    { id: "can", name: "Can", kind: "boy", skin: "#f3cfa8", hair: "#3d2b1f", onesie: "#4dabf7", hairStyle: "short" },
+    { id: "lila", name: "Lila", kind: "girl", skin: "#f6d3b0", hair: "#5c3317", onesie: "#b197fc", hairStyle: "long", hat: "scarf" },
+    { id: "ece", name: "Ece", kind: "girl", skin: "#fbdcc4", hair: "#c2571a", onesie: "#ffd43b", hairStyle: "braid" },
+    { id: "deniz", name: "Deniz", kind: "boy", skin: "#efc9a0", hair: "#7a4b2a", onesie: "#3bc9db", hairStyle: "wavy" },
+    { id: "nane", name: "Nane", kind: "girl", skin: "#f9dcc0", hair: "#5c3317", onesie: "#69db7c", hairStyle: "bun", hat: "scarf" },
   ];
 
   const DRESS_CATS = [
-    { id: "hair", label: "Saç", emoji: "💇" },
-    { id: "dress", label: "Elbise", emoji: "👗" },
-    { id: "hat", label: "Şapka", emoji: "👒" },
+    { id: "dress", label: "Kıyafet", emoji: "👗", boyEmoji: "👕" },
+    { id: "hat", label: "Baş", emoji: "🧕", boyEmoji: "🧢" },
+    { id: "hair", label: "Saç", emoji: "🎀", boyEmoji: "💈" },
     { id: "shoes", label: "Ayak", emoji: "👟" },
-    { id: "bag", label: "Çanta", emoji: "👜" },
+    { id: "bag", label: "Çanta", emoji: "🎒" },
   ];
 
+  // only: yalnız o çocuklarda görünür.
   const DRESS_ITEMS = {
     hair: [
-      { id: "pig", name: "İki örgü" },
-      { id: "short", name: "Kısa" },
-      { id: "long", name: "Uzun" },
-      { id: "braid", name: "Örgü" },
-      { id: "bun", name: "Topuz" },
-      { id: "pony", name: "Atkuyruğu" },
-      { id: "curl", name: "Dalgalı" },
-      { id: "bangs", name: "Kare" },
+      { id: "pig", name: "İki kuyruk", only: "girl" },
+      { id: "long", name: "Uzun", only: "girl" },
+      { id: "braid", name: "İki örgü", only: "girl" },
+      { id: "bun", name: "Topuz", only: "girl" },
+      { id: "pony", name: "Atkuyruğu", only: "girl" },
+      { id: "curl", name: "Dalgalı", only: "girl" },
+      { id: "bangs", name: "Kâküllü", only: "girl" },
+      { id: "short", name: "Kısa", only: "boy" },
+      { id: "wavy", name: "Dalgalı", only: "boy" },
+      { id: "side", name: "Yana", only: "boy" },
+      { id: "curly", name: "Kıvırcık", only: "boy" },
     ],
     dress: [
-      { id: "", name: "Tişört" },
-      { id: "princess", name: "Prenses" },
-      { id: "bindalli", name: "Bindallı" },
-      { id: "sailor", name: "Denizci" },
-      { id: "sun", name: "Güneş" },
-      { id: "mint", name: "Nane" },
-      { id: "starry", name: "Yıldız" },
+      { id: "", name: "Günlük" },
+      { id: "princess", name: "Prenses", only: "girl" },
+      { id: "bindalli", name: "Bindallı", only: "girl" },
+      { id: "sailor", name: "Denizci", only: "girl" },
+      { id: "sun", name: "Güneş", only: "girl" },
+      { id: "mint", name: "Yaprak", only: "girl" },
+      { id: "starry", name: "Yıldız", only: "girl" },
+      { id: "bayram", name: "Bayramlık", only: "girl" },
+      { id: "bvest", name: "Bayramlık", only: "boy" },
+      { id: "bsalopet", name: "Tulum", only: "boy" },
+      { id: "bstripe", name: "Denizci", only: "boy" },
+      { id: "bsport", name: "Eşofman", only: "boy" },
+      { id: "bcepken", name: "Cepken", only: "boy" },
+      { id: "brain", name: "Yağmurluk", only: "boy" },
+      { id: "bstar", name: "Yıldız", only: "boy" },
     ],
     hat: [
       { id: "", name: "Yok" },
-      { id: "bow", name: "Fiyonk" },
-      { id: "fes", name: "Fes" },
-      { id: "yemeni", name: "Yemeni" },
-      { id: "flowers", name: "Çiçek" },
+      { id: "scarf", name: "Başörtüsü", only: "girl" },
+      { id: "scarfFlower", name: "Çiçekli örtü", only: "girl" },
+      { id: "yemeni", name: "Yemeni", only: "girl" },
+      { id: "bow", name: "Fiyonk", only: "girl" },
+      { id: "flowers", name: "Çiçek", only: "girl" },
+      { id: "takke", name: "Takke", only: "boy" },
+      { id: "fes", name: "Fes", only: "boy" },
+      { id: "cap", name: "Kep", only: "boy" },
       { id: "beanie", name: "Bere" },
       { id: "glasses", name: "Gözlük" },
     ],
@@ -122,21 +139,23 @@
       { id: "", name: "Çorap" },
       { id: "sneakers", name: "Spor" },
       { id: "boots", name: "Bot" },
-      { id: "maryjane", name: "Babet" },
+      { id: "maryjane", name: "Babet", only: "girl" },
       { id: "sandal", name: "Sandalet" },
-      { id: "rain", name: "Yağmur" },
+      { id: "rain", name: "Çizme" },
       { id: "yemeni", name: "Yemeni" },
     ],
     bag: [
       { id: "", name: "Yok" },
       { id: "backpack", name: "Okul" },
-      { id: "purse", name: "Omuz" },
+      { id: "purse", name: "Omuz", only: "girl" },
       { id: "tote", name: "Bez" },
       { id: "kilim", name: "Kilim" },
       { id: "sport", name: "Spor" },
-      { id: "nazar", name: "Nazar" },
+      { id: "basket", name: "Sepet" },
     ],
   };
+
+  const HEAD_COVERS = ["scarf", "scarfFlower", "yemeni"];
 
   const EMPTY_WEAR = {
     hair: "",
@@ -144,18 +163,18 @@
     eyes: "",
     dress: "",
     hat: "",
-    shoes: "",
+    shoes: "sneakers",
     bag: "",
   };
 
   const HAIR_COLORS = [
-    { id: "#5c3317", name: "Kahve" },
     { id: "#2b2118", name: "Siyah" },
-    { id: "#e8c547", name: "Sarı" },
-    { id: "#c2410c", name: "Kızıl" },
-    { id: "#6d4c9a", name: "Mor" },
-    { id: "#0b7285", name: "Deniz" },
-    { id: "#f783ac", name: "Pembe" },
+    { id: "#3d2b1f", name: "Koyu kahve" },
+    { id: "#5c3317", name: "Kestane" },
+    { id: "#6b3f22", name: "Kahve" },
+    { id: "#7a4b2a", name: "Açık kahve" },
+    { id: "#c2571a", name: "Kızıl" },
+    { id: "#e0b04a", name: "Sarı" },
   ];
 
   const EYE_COLORS = [
@@ -409,8 +428,9 @@
     padSwiped: false,
     dress: {
       babyId: "elif",
-      cat: "hair",
+      cat: "dress",
       wear: { ...EMPTY_WEAR },
+      wears: {},
     },
     user: null,
     authMode: "login",
@@ -2500,36 +2520,53 @@
     return false;
   }
 
+  function dollItems(cat, doll = currentDoll()) {
+    return DRESS_ITEMS[cat].filter((item) => !item.only || item.only === doll.kind);
+  }
+
+  function defaultWear(doll) {
+    return { ...EMPTY_WEAR, hat: doll.hat || "" };
+  }
+
+  // Kayıttan yalnız hâlâ var olan ve o çocuğa uygun parçaları alır.
+  function cleanWear(doll, saved) {
+    const wear = defaultWear(doll);
+    if (!saved || typeof saved !== "object") return wear;
+    Object.keys(DRESS_ITEMS).forEach((cat) => {
+      if (dollItems(cat, doll).some((item) => item.id === saved[cat])) wear[cat] = saved[cat];
+    });
+    if (HAIR_COLORS.some((c) => c.id === saved.hairColor)) wear.hairColor = saved.hairColor;
+    if (EYE_COLORS.some((c) => c.id === saved.eyes)) wear.eyes = saved.eyes;
+    return wear;
+  }
+
   function loadDressSave() {
+    let saved = null;
     try {
-      const saved = JSON.parse(localStorage.getItem("ot-dress") || "null");
-      if (saved?.babyId && DOLLS.some((d) => d.id === saved.babyId)) {
-        state.dress.babyId = saved.babyId;
-      }
-      if (saved?.wear && typeof saved.wear === "object") {
-        state.dress.wear = { ...EMPTY_WEAR };
-        Object.keys(EMPTY_WEAR).forEach((key) => {
-          if (typeof saved.wear[key] === "string") state.dress.wear[key] = saved.wear[key];
-        });
-        if (!state.dress.wear.dress && saved.wear.top === "bindalli") {
-          state.dress.wear.dress = "bindalli";
-        }
-      }
-      if (saved?.cat && DRESS_ITEMS[saved.cat]) state.dress.cat = saved.cat;
+      saved = JSON.parse(localStorage.getItem("ot-dress") || "null");
     } catch (err) {
       /* ignore */
     }
+    if (DOLLS.some((d) => d.id === saved?.babyId)) state.dress.babyId = saved.babyId;
+    if (DRESS_CATS.some((c) => c.id === saved?.cat)) state.dress.cat = saved.cat;
+    DOLLS.forEach((doll) => {
+      // Eski kayıtta tek kıyafet vardı; o kıyafet seçili çocukta kalır.
+      const old = !saved?.wears && saved?.babyId === doll.id ? saved.wear : null;
+      state.dress.wears[doll.id] = cleanWear(doll, saved?.wears?.[doll.id] || old);
+    });
+    state.dress.wear = state.dress.wears[state.dress.babyId];
   }
 
   function saveDress() {
+    state.dress.wears[state.dress.babyId] = state.dress.wear;
     localStorage.setItem(
       "ot-dress",
-      JSON.stringify({ babyId: state.dress.babyId, cat: state.dress.cat, wear: state.dress.wear })
+      JSON.stringify({ babyId: state.dress.babyId, cat: state.dress.cat, wears: state.dress.wears })
     );
   }
 
   function dressItem(cat, id) {
-    return (DRESS_ITEMS[cat] || []).find((item) => item.id === id) || (DRESS_ITEMS[cat] || [])[0];
+    return dollItems(cat).find((item) => item.id === id);
   }
 
   function currentDoll() {
@@ -2565,17 +2602,23 @@
     return `#${ch(0).toString(16).padStart(2, "0")}${ch(2).toString(16).padStart(2, "0")}${ch(4).toString(16).padStart(2, "0")}`;
   }
 
-  function outfitPalette() {
-    const dress = state.dress.wear.dress || "";
-    const shirt = currentDoll().onesie;
+  function outfitPalette(dress = state.dress.wear.dress || "", shirt = currentDoll().onesie) {
     const map = {
       "": { main: shirt, dark: shadeHex(shirt, 0.72), light: "#fff8f0", extra: "#ffe066" },
-      princess: { main: "#ff5d8f", dark: "#c2255c", light: "#ffc2d4", extra: "#ffe066" },
-      bindalli: { main: "#c2255c", dark: "#862e9c", light: "#ffd43b", extra: "#fff" },
-      sailor: { main: "#1c7ed6", dark: "#1864ab", light: "#fff", extra: "#c92a2a" },
-      sun: { main: "#fab005", dark: "#e67700", light: "#ffe066", extra: "#ff8fab" },
-      mint: { main: "#51cf66", dark: "#2f9e44", light: "#d3f9d8", extra: "#fff" },
-      starry: { main: "#7048e8", dark: "#5f3dc4", light: "#b197fc", extra: "#ffe066" },
+      princess: { main: "#ff7fa5", dark: "#c2255c", light: "#ffd6e2", extra: "#ffe066" },
+      bindalli: { main: "#b3245c", dark: "#7d1d4b", light: "#ffd43b", extra: "#fff" },
+      sailor: { main: "#3b8fdb", dark: "#1864ab", light: "#ffffff", extra: "#c92a2a" },
+      sun: { main: "#fcc419", dark: "#e67700", light: "#fff0b3", extra: "#ff8fab" },
+      mint: { main: "#63d6a0", dark: "#2b8a5e", light: "#dcfbe9", extra: "#fff" },
+      starry: { main: "#7a5bea", dark: "#5038b0", light: "#cdbdff", extra: "#ffe066" },
+      bayram: { main: "#22a6a1", dark: "#0b7285", light: "#d8fbf6", extra: "#ffe066" },
+      bvest: { main: "#3f6fb5", dark: "#2b3f6b", light: "#ffffff", extra: "#c92a2a" },
+      bsalopet: { main: "#4c7fc4", dark: "#335a94", light: "#ffd8a8", extra: "#ffe066" },
+      bstripe: { main: "#1c7ed6", dark: "#23466f", light: "#ffffff", extra: "#c92a2a" },
+      bsport: { main: "#37b26c", dark: "#20744a", light: "#ffffff", extra: "#ffe066" },
+      bcepken: { main: "#b5342f", dark: "#3a3f63", light: "#fff8f0", extra: "#ffe066" },
+      brain: { main: "#fcc419", dark: "#4a6076", light: "#fff3bf", extra: "#1c7ed6" },
+      bstar: { main: "#6a58c9", dark: "#40406e", light: "#ddd6ff", extra: "#ffe066" },
     };
     return map[dress] || map[""];
   }
@@ -2593,10 +2636,10 @@
     return `#${ch(0)}${ch(2)}${ch(4)}`;
   }
 
-  function beginPaint(skin, hair, shirt, eye) {
+  function beginPaint(skin, hair, shirt, eye, dress) {
     artSeq += 1;
     const id = `ot${artSeq}`;
-    const pal = outfitPalette();
+    const pal = outfitPalette(dress, shirt);
     P = {
       id,
       pal,
@@ -2627,15 +2670,6 @@
           <stop offset="0" stop-color="${tintHex(hair, 0.22)}"/>
           <stop offset="1" stop-color="${shadeHex(hair, 0.68)}"/>
         </linearGradient>
-        <linearGradient id="${id}-shirt" x1=".15" y1="0" x2=".2" y2="1">
-          <stop offset="0" stop-color="${tintHex(shirt, 0.3)}"/>
-          <stop offset=".5" stop-color="${shirt}"/>
-          <stop offset="1" stop-color="${shadeHex(shirt, 0.7)}"/>
-        </linearGradient>
-        <linearGradient id="${id}-shorts" x1="0" y1="0" x2=".15" y2="1">
-          <stop offset="0" stop-color="${tintHex(shirt, 0.08)}"/>
-          <stop offset="1" stop-color="${shadeHex(shirt, 0.6)}"/>
-        </linearGradient>
         <linearGradient id="${id}-cloth" x1=".2" y1="0" x2=".85" y2="1">
           <stop offset="0" stop-color="${tintHex(pal.main, 0.32)}"/>
           <stop offset=".46" stop-color="${pal.main}"/>
@@ -2663,11 +2697,6 @@
           <stop offset=".5" stop-color="${pal.main}"/>
           <stop offset="1" stop-color="${shadeHex(pal.main, 0.62)}"/>
         </linearGradient>
-        <radialGradient id="${id}-nazar" cx=".38" cy=".32" r=".7">
-          <stop offset="0" stop-color="#74c0fc"/>
-          <stop offset=".5" stop-color="#1c7ed6"/>
-          <stop offset="1" stop-color="#1864ab"/>
-        </radialGradient>
         <linearGradient id="${id}-gold" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#ffe066"/>
           <stop offset="1" stop-color="#f08c00"/>
@@ -2687,47 +2716,6 @@
 
   function ink(w = 1.55) {
     return `stroke="#4a3428" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-  }
-
-  function kidOutlineD() {
-    const start = [93, 86];
-    const segs = [
-      [86, 90, 78, 96, 72, 104],
-      [60, 114, 54, 128, 54, 140],
-      [54, 150, 50, 158, 48, 166],
-      [42, 166, 38, 174, 42, 184],
-      [48, 192, 56, 192, 60, 184],
-      [62, 176, 58, 166, 54, 164],
-      [58, 156, 62, 146, 68, 134],
-      [76, 122, 82, 114, 86, 110],
-      [84, 128, 82, 148, 81, 162],
-      [80, 174, 80, 184, 80, 194],
-      [76, 214, 74, 232, 74, 246],
-      [70, 256, 62, 264, 58, 270],
-      [56, 274, 64, 278, 76, 278],
-      [88, 276, 94, 270, 94, 262],
-      [92, 254, 90, 248, 90, 232],
-      [92, 214, 94, 196, 100, 190],
-    ];
-    let d = `M${start[0]} ${start[1]}`;
-    let prev = start;
-    const hist = [];
-    segs.forEach((s) => {
-      d += `C${s[0]} ${s[1]} ${s[2]} ${s[3]} ${s[4]} ${s[5]}`;
-      hist.push({ prev, s });
-      prev = [s[4], s[5]];
-    });
-    const mx = (n) => 200 - n;
-    for (let i = hist.length - 1; i >= 0; i -= 1) {
-      const { prev: p, s } = hist[i];
-      d += `C${mx(s[2])} ${s[3]} ${mx(s[0])} ${s[1]} ${mx(p[0])} ${p[1]}`;
-    }
-    return `${d}Z`;
-  }
-
-  function kidFigure() {
-    return `<path d="${kidOutlineD()}" fill="${P.g("limb")}" ${ink(1.7)}/>
-      <ellipse cx="90" cy="128" rx="12" ry="18" fill="#fff" opacity=".16"/>`;
   }
 
   function hairShine(cx, cy) {
@@ -2818,6 +2806,7 @@
       return `${lockShape(`M${cx - 10} ${cy - 33} Q${cx - 6} ${cy - 44} ${cx + 2} ${cy - 34}Z`)}
         ${lockShape(`M${cx + 6} ${cy - 32} Q${cx + 16} ${cy - 43} ${cx + 17} ${cy - 31}Z`)}`;
     }
+    if (style === "wavy" || style === "side" || style === "curly") return "";
     if (style === "long") {
       return `${lockShape(`M${cx - 34} ${cy + 86} C${cx - 46} ${cy + 42} ${cx - 40} ${cy + 4} ${cx - 28} ${cy - 8} L${cx - 30} ${cy + 8} C${cx - 36} ${cy + 36} ${cx - 24} ${cy + 70} ${cx - 20} ${cy + 88}Z`, P.g("hair2"))}
         ${lockShape(`M${cx - 26} ${cy + 10} C${cx - 38} ${cy + 40} ${cx - 30} ${cy + 68} ${cx - 18} ${cy + 84} Q${cx - 16} ${cy + 50} ${cx - 22} ${cy + 22}Z`)}
@@ -2853,6 +2842,14 @@
         <path d="M${cx - 27} ${cy + 2} Q${cx - 29} ${cy + 13} ${cx - 23} ${cy + 17}" fill="none" stroke="${P.hair}" stroke-width="4.4" stroke-linecap="round"/>
         <path d="M${cx + 27} ${cy + 2} Q${cx + 29} ${cy + 13} ${cx + 23} ${cy + 17}" fill="none" stroke="${P.hair}" stroke-width="4.4" stroke-linecap="round"/>`;
     }
+    if (style === "wavy") return hairHelmet(cx, cy, "wave");
+    if (style === "side") return hairHelmet(cx, cy, "sweep");
+    if (style === "curly") {
+      const curls = [[-28, 0], [-29, -11], [-23, -21], [-14, -29], [-3, -33], [8, -32], [18, -26], [26, -17], [29, -6], [28, 2], [-15, -17], [-5, -21], [6, -21], [16, -16]];
+      return curls
+        .map(([x, y]) => `<circle cx="${cx + x}" cy="${cy + y}" r="7.4" fill="${P.g("hair")}" ${ink(1.1)}/>`)
+        .join("");
+    }
     if (style === "bangs") return hairHelmet(cx, cy, "bangs");
     if (style === "bun" || style === "pony") return `${hairHelmet(cx, cy, "high")}${babyHairs(cx, cy)}`;
     if (style === "long") {
@@ -2863,7 +2860,7 @@
     return hairHelmet(cx, cy, "part");
   }
 
-  function eyeOne(x, y, side) {
+  function eyeOne(x, y, side, lashes) {
     const clip = `${P.id}-e${side}`;
     return `<defs><clipPath id="${clip}"><ellipse cx="${x}" cy="${y}" rx="6.4" ry="7.3"/></clipPath></defs>
       <ellipse cx="${x}" cy="${y}" rx="6.6" ry="7.5" fill="#fff" ${ink(1.35)}/>
@@ -2875,12 +2872,10 @@
       </g>
       <path d="M${x - 6.7} ${y - 1.8} Q${x} ${y - 8.6} ${x + 6.7} ${y - 1.8} Q${x} ${y - 5.2} ${x - 6.7} ${y - 1.8}Z" fill="${P.skin}"/>
       <path d="M${x - 6.6} ${y - 2.4} Q${x} ${y - 8.4} ${x + 6.6} ${y - 2.4}" fill="none" ${ink(1.4)}/>
-      <path d="M${x - 5.2} ${y - 6.4} L${x - 6.4} ${y - 9}" fill="none" ${ink(1.15)}/>
-      <path d="M${x} ${y - 8} L${x} ${y - 10.4}" fill="none" ${ink(1.15)}/>
-      <path d="M${x + 5.2} ${y - 6.4} L${x + 6.4} ${y - 9}" fill="none" ${ink(1.15)}/>`;
+      ${lashes ? `<path d="M${x - 5.2} ${y - 6.4} L${x - 6.4} ${y - 9} M${x + 5.2} ${y - 6.4} L${x + 6.4} ${y - 9}" fill="none" ${ink(1.1)}/>` : ""}`;
   }
 
-  function headSvg(skin, eye, cx, cy) {
+  function headSvg(skin, eye, cx, cy, lashes) {
     return `<ellipse cx="${cx - 26}" cy="${cy + 2}" rx="6.3" ry="8.3" fill="${P.g("limb")}" ${ink(1.35)}/>
       <ellipse cx="${cx + 26}" cy="${cy + 2}" rx="6.3" ry="8.3" fill="${P.g("limb")}" ${ink(1.35)}/>
       <ellipse cx="${cx - 26}" cy="${cy + 1}" rx="2.3" ry="3.1" fill="${shadeHex(skin, 0.84)}" opacity=".5"/>
@@ -2891,106 +2886,149 @@
       <ellipse cx="${cx + 12}" cy="${cy + 12}" rx="6.4" ry="3.5" fill="#ff8fab" opacity=".4"/>
       <path d="M${cx - 16.5} ${cy - 12.2} Q${cx - 10} ${cy - 15.6} ${cx - 4} ${cy - 12.4}" fill="none" stroke="${shadeHex(P.hair, 0.62)}" stroke-width="1.7" stroke-linecap="round"/>
       <path d="M${cx + 4} ${cy - 12.4} Q${cx + 10} ${cy - 15.6} ${cx + 16.5} ${cy - 12.2}" fill="none" stroke="${shadeHex(P.hair, 0.62)}" stroke-width="1.7" stroke-linecap="round"/>
-      ${eyeOne(cx - 9, cy - 1, "L")}${eyeOne(cx + 9, cy - 1, "R")}
+      ${eyeOne(cx - 9, cy - 1, "L", lashes)}${eyeOne(cx + 9, cy - 1, "R", lashes)}
       <ellipse cx="${cx}" cy="${cy + 8.8}" rx="3.4" ry="2.5" fill="${shadeHex(skin, 0.8)}" opacity=".58"/>
       <ellipse cx="${cx}" cy="${cy + 7.7}" rx="1.5" ry="0.9" fill="#fff" opacity=".3"/>
       <path d="M${cx - 6.6} ${cy + 16.4} Q${cx} ${cy + 22} ${cx + 6.6} ${cy + 16.4} Q${cx} ${cy + 19.2} ${cx - 6.6} ${cy + 16.4}Z" fill="#e85a7a" opacity=".28"/>
-      <path d="M${cx - 6.2} ${cy + 16.2} Q${cx} ${cy + 21} ${cx + 6.2} ${cy + 16.2}" fill="none" stroke="#c73462" stroke-width="1.7" stroke-linecap="round"/>`;
+      <path d="M${cx - 6.2} ${cy + 16.2} Q${cx} ${cy + 21} ${cx + 6.2} ${cy + 16.2}" fill="none" stroke="#a8503f" stroke-width="1.7" stroke-linecap="round"/>`;
   }
 
-  function sideX(side, x) {
-    return side === "L" ? x : 200 - x;
+  function mirrored(inner) {
+    return `${inner}<g transform="translate(200 0) scale(-1 1)">${inner}</g>`;
   }
 
-  function handsSvg() {
-    return `${handSvg("L")}${handSvg("R")}`;
+  const FOOT_D = "M75 246 C75 256 59 257 56 268 C54 276 59 279 68 279 L89 279 C95 279 96 273 95 265 L94 246 Q84 250 75 246Z";
+
+  // Bütün kıyafetlerin ortak kolu: bileğe kadar uzun.
+  function armsSvg(fill, cuff) {
+    return mirrored(`<path d="M50 156 C43 156 39 163 42 170 C45 177 55 178 59 171 C62 165 60 159 58 157Z" fill="${P.g("limb")}" ${ink()}/>
+      <path d="M56 162 Q61 160 62 166" fill="none" ${ink(1.3)}/>
+      <path d="M84 92 C67 93 58 106 52 128 L45 152 Q52 160 62 157 L70 134 C73 126 78 120 83 116Z" fill="${fill}" ${ink()}/>
+      <path d="M46.5 147 L44 154 Q52 162 63 158 L65 151 Q55 154 46.5 147Z" fill="${cuff}" ${ink(1.2)}/>`);
   }
 
-  function handSvg(side) {
-    const x = (n) => sideX(side, n);
-    return `<path d="M${x(48)} 166 C${x(42)} 166 ${x(38)} 174 ${x(42)} 184 C${x(48)} 192 ${x(56)} 192 ${x(60)} 184 C${x(62)} 176 ${x(58)} 166 ${x(48)} 166Z" fill="${P.g("limb")}" ${ink(1.7)}/>
-      <ellipse cx="${x(46)}" cy="176" rx="3.2" ry="2.2" fill="#fff" opacity=".3"/>`;
+  function legsSvg(fill) {
+    return `<path d="M75 146 L125 146 L127 234 Q115 240 104 236 L101 176 L99 176 L96 236 Q85 240 73 234Z" fill="${fill}" ${ink()}/>
+      <path d="M74 227 Q85 232 96 229 M104 229 Q115 232 126 227" fill="none" stroke="#fff" stroke-width="1.6" opacity=".45"/>`;
   }
 
-  function footD(side) {
-    const x = (n) => sideX(side, n);
-    return `M${x(74)} 246 C${x(70)} 256 ${x(62)} 264 ${x(58)} 270 C${x(56)} 274 ${x(64)} 278 ${x(76)} 278 C${x(88)} 276 ${x(94)} 270 ${x(94)} 262 C${x(92)} 254 ${x(90)} 248 ${x(90)} 246 C${x(84)} 250 ${x(78)} 250 ${x(74)} 246Z`;
+  const TOP_D = "M84 91 Q100 100 116 91 C124 94 127 101 127 112 L128 158 Q100 167 72 158 L73 112 C73 101 76 94 84 91Z";
+  const TUNIC_D = "M84 91 Q100 100 116 91 C124 94 126 101 126 112 L125 136 L136 188 Q100 201 64 188 L75 136 L74 112 C74 101 76 94 84 91Z";
+  const GOWN_D = "M84 91 Q100 100 116 91 C124 94 126 101 126 112 L124 138 C133 168 146 204 151 234 Q134 243 117 238 Q100 245 83 238 Q66 243 49 234 C54 204 67 168 76 138 L74 112 C74 101 76 94 84 91Z";
+
+  function collarSvg(fill) {
+    return mirrored(`<path d="M100 97 Q88 97 83 91 Q77 96 80 104 Q92 110 100 97Z" fill="${fill}" ${ink(1.2)}/>`);
   }
 
-  function topSilhouette(hemY, fill) {
-    return `<path d="M91 88 C74 90 58 100 52 116 C48 128 50 136 56 142 L70 136 L76 ${hemY} Q100 ${hemY + 12} 124 ${hemY} L130 136 L144 142 C150 136 152 128 148 116 C142 100 126 90 109 88 C104 100 96 100 91 88Z" fill="${fill}" ${ink()}/>`;
+  function starAt(x, y, r, fill) {
+    const pts = Array.from({ length: 10 }, (_, i) => {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const k = i % 2 ? r * 0.48 : r;
+      return `${(x + Math.cos(a) * k).toFixed(1)},${(y + Math.sin(a) * k).toFixed(1)}`;
+    }).join(" ");
+    return `<polygon points="${pts}" fill="${fill}" ${ink(1.05)}/>`;
   }
 
-  function dressBodice(fill) {
-    return topSilhouette(150, fill);
+  function gown(deco, collar = P.g("light")) {
+    return `<path d="${GOWN_D}" fill="${P.g("cloth")}" ${ink()}/>
+      <path d="M88 150 Q80 195 74 232 M112 150 Q120 195 126 232" fill="none" stroke="${P.pal.dark}" stroke-width="1.4" opacity=".3" stroke-linecap="round"/>
+      ${deco}${armsSvg(P.g("cloth"), P.g("light"))}${collarSvg(collar)}`;
   }
 
-  function kidBody(shirt, skin, dressed) {
-    const base = kidFigure();
-    if (dressed) return base;
-    return `${base}
-      <path d="M86 114 C80 116 78 126 78 136 L77 158 Q100 166 123 158 L122 136 C122 126 120 116 114 114 Q100 128 86 114Z" fill="${P.g("shirt")}" ${ink()}/>
-      <path d="M90 120 L110 120 L108 136 L92 136Z" fill="#fff" opacity=".22"/>
-      <circle cx="100" cy="144" r="2.3" fill="#fff" ${ink(1.1)}/>
-      <path d="M78 172 C76 184 77 196 80 202 Q100 196 120 202 C123 196 124 184 122 172 Q100 178 78 172Z" fill="${P.g("shorts")}" ${ink()}/>
-      <path d="M100 176 L104 200" fill="none" ${ink(1.2)}/>`;
+  function sash(fill) {
+    return `<path d="M76 134 Q100 141 124 134 L126 144 Q100 151 74 144Z" fill="${fill}" ${ink(1.2)}/>`;
   }
 
-  function ruffleSkirt() {
-    return `<path d="M74 146 L126 146 L164 262 Q148 278 132 264 Q116 278 100 264 Q84 278 68 264 Q52 278 36 262Z" fill="${P.g("cloth")}" ${ink()}/>
-      <path d="M126 150 L152 254 Q100 268 100 260 Q114 200 126 150Z" fill="#000" opacity=".1"/>
-      <path d="M74 150 L48 254 Q100 268 100 260 Q86 200 74 150Z" fill="#fff" opacity=".12"/>`;
+  function hemBand(fill) {
+    return `<path d="M51 224 Q66 233 83 228 Q100 235 117 228 Q134 233 149 224 L151 234 Q134 243 117 238 Q100 245 83 238 Q66 243 49 234Z" fill="${fill}" ${ink(1.2)}/>`;
   }
 
-  function dressSvg(id) {
-    if (!id) return "";
+  function outfitSvg(id, kind) {
+    const gold = P.g("gold");
+    const light = P.g("light");
+    const buttons = (ys, fill = "#fff") =>
+      ys.map((y) => `<circle cx="100" cy="${y}" r="2.1" fill="${fill}" ${ink(1)}/>`).join("");
+    const flowers = (spots, center) =>
+      spots.map(([x, y, petal]) => flowerAt(x, y, petal, center)).join("");
+    const boyTop = (fill, deco = "", legs = P.g("dark"), sleeve = fill, cuff = light) =>
+      `${legsSvg(legs)}<path d="${TOP_D}" fill="${fill}" ${ink()}/>${deco}${armsSvg(sleeve, cuff)}`;
+
     if (id === "princess") {
-      return `<ellipse cx="50" cy="128" rx="16" ry="18" fill="${P.g("light")}" ${ink()}/>
-        <ellipse cx="150" cy="128" rx="16" ry="18" fill="${P.g("light")}" ${ink()}/>
-        ${dressBodice(P.g("light"))}
-        ${ruffleSkirt()}
-        <path d="M76 146 L124 146 L128 158 L72 158Z" fill="${P.g("gold")}" ${ink(1.25)}/>
-        <circle cx="100" cy="118" r="5.5" fill="#fff" ${ink(1.2)}/>
-        <circle cx="99" cy="116.4" r="1.7" fill="#ffe066"/>`;
+      return gown(`${hemBand(light)}${sash(gold)}<circle cx="100" cy="120" r="4.6" fill="#fff" ${ink(1.1)}/>
+        ${flowers([[80, 190, "#fff"], [120, 190, "#fff"], [100, 208, "#fff"], [100, 170, "#fff"]], "#ffe066")}`);
     }
     if (id === "bindalli") {
-      return `${dressBodice(P.g("dark"))}
-        ${ruffleSkirt()}
-        <rect x="76" y="142" width="48" height="7" rx="2" fill="${P.g("gold")}" ${ink(1.15)}/>
-        <circle cx="88" cy="178" r="3.5" fill="${P.g("gold")}" ${ink(1.05)}/>
-        <circle cx="112" cy="198" r="3.5" fill="${P.g("gold")}" ${ink(1.05)}/>
-        <circle cx="96" cy="220" r="2.9" fill="${P.g("gold")}" ${ink(1.05)}/>
-        <circle cx="118" cy="236" r="2.9" fill="${P.g("gold")}" ${ink(1.05)}/>`;
+      return gown(
+        `${hemBand(gold)}${sash(gold)}
+        <path d="M92 108 V130 M108 108 V130" fill="none" stroke="#ffd43b" stroke-width="2" stroke-linecap="round"/>
+        ${flowers([[84, 170, "#ffd43b"], [114, 178, "#ffd43b"], [92, 200, "#ffd43b"], [122, 206, "#ffd43b"], [70, 210, "#ffd43b"]], "#fff")}
+        ${[[100, 160], [100, 188], [76, 190], [108, 216], [131, 220]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="${gold}" ${ink(0.8)}/>`).join("")}`,
+        gold
+      );
     }
     if (id === "sailor") {
-      return `${dressBodice(P.g("cloth"))}
-        <path d="M74 148 L126 148 L152 248 Q100 266 48 248Z" fill="${P.g("cloth")}" ${ink()}/>
-        <path d="M80 90 L120 90 L116 128 L84 128Z" fill="#fff" ${ink(1.3)}/>
-        <path d="M90 90 L110 90 L108 116 L92 116Z" fill="${P.g("dark")}"/>
-        <rect x="94" y="130" width="12" height="10" rx="5" fill="#c92a2a" ${ink(1.15)}/>
-        <rect x="72" y="188" width="56" height="7" rx="2" fill="#fff" ${ink(1.15)}/>`;
+      return `${gown(`${hemBand("#fff")}${sash("#fff")}`, "#fff")}
+        <path d="M100 108 L89 103 L89 114Z M100 108 L111 103 L111 114Z" fill="#e03131" ${ink(1.1)}/><circle cx="100" cy="108" r="3" fill="#c92a2a" ${ink(1)}/>`;
     }
     if (id === "sun") {
-      return `${dressBodice(P.g("light"))}
-        ${ruffleSkirt()}
-        <circle cx="90" cy="186" r="6.4" fill="#ff8fab" ${ink(1.15)}/>
-        <circle cx="88.6" cy="184.2" r="2" fill="#fff" opacity=".5"/>
-        <circle cx="114" cy="210" r="5.3" fill="#fff" ${ink(1.1)}/>
-        <circle cx="98" cy="230" r="4.3" fill="#ff8fab" ${ink(1.1)}/>`;
+      return gown(`${hemBand(light)}${sash("#ff8fab")}
+        ${flowers([[84, 172, "#fff"], [114, 180, "#ff8fab"], [96, 206, "#fff"], [71, 212, "#ff8fab"], [129, 212, "#ff8fab"]], "#f08c00")}`);
     }
     if (id === "mint") {
-      return `${dressBodice(P.g("light"))}
-        ${ruffleSkirt()}
-        <path d="M64 226 Q100 244 136 226" stroke="#fff" stroke-width="5" fill="none" opacity=".5"/>`;
+      const leaves = [[86, 168], [112, 176], [94, 196], [74, 208], [126, 206], [108, 216]];
+      return gown(`${hemBand(light)}${sash(light)}${leaves
+        .map(([x, y]) => `<path d="M${x} ${y + 7} Q${x - 8} ${y} ${x} ${y - 8} Q${x + 8} ${y} ${x} ${y + 7}Z" fill="${P.g("dark")}" opacity=".75"/>`)
+        .join("")}`);
     }
     if (id === "starry") {
-      return `${dressBodice(P.g("light"))}
-        ${ruffleSkirt()}
-        <polygon points="88,184 91,193 101,193 93,199 96,208 88,202 80,208 83,199 75,193 85,193" fill="${P.g("gold")}" ${ink(1.1)}/>
-        <circle cx="116" cy="214" r="3.6" fill="#fff" ${ink(1.05)}/>
-        <circle cx="102" cy="234" r="2.8" fill="${P.g("gold")}" ${ink(1.05)}/>`;
+      return gown(`${sash(gold)}${starAt(86, 178, 7, gold)}${starAt(116, 190, 6, "#fff")}${starAt(96, 214, 7, gold)}${starAt(70, 218, 4.5, "#fff")}${starAt(131, 222, 5, gold)}`);
     }
-    return "";
+    if (id === "bayram") {
+      return gown(`<path d="M92 98 L90 239 Q100 244 110 239 L108 98Z" fill="${light}" ${ink(1.2)}/>${sash(gold)}${hemBand(gold)}${buttons([116, 126], "#ffe066")}`);
+    }
+    if (id === "bvest") {
+      return `${legsSvg(P.g("dark"))}<path d="${TOP_D}" fill="#fff" ${ink()}/>
+        <path d="M80 93 L100 126 L120 93 C125 96 127 102 127 112 L128 158 L104 163 L100 158 L96 163 L72 158 L73 112 C73 102 75 96 80 93Z" fill="${P.g("cloth")}" ${ink()}/>
+        ${buttons([134, 144, 153], "#ffe066")}${armsSvg("#fff", "#fff")}${collarSvg("#fff")}
+        <path d="M100 109 L89 104 L89 115Z M100 109 L111 104 L111 115Z" fill="#c92a2a" ${ink(1.1)}/>`;
+    }
+    if (id === "bsalopet") {
+      return `<path d="${TOP_D}" fill="${light}" ${ink()}/>${legsSvg(P.g("cloth"))}
+        <path d="M82 118 L118 118 L122 134 L128 152 L72 152 L78 134Z" fill="${P.g("cloth")}" ${ink()}/>
+        ${mirrored(`<path d="M85 120 L82 94" fill="none" stroke="${P.pal.dark}" stroke-width="5"/><circle cx="85" cy="122" r="2.6" fill="${gold}" ${ink(1)}/>`)}
+        <rect x="90" y="127" width="20" height="14" rx="4" fill="${P.g("dark")}" ${ink(1.1)}/>
+        ${armsSvg(light, P.g("cloth"))}`;
+    }
+    if (id === "bstripe") {
+      const stripes = [118, 130, 142, 154]
+        .map((y) => `<path d="M74 ${y} Q100 ${y + 8} 126 ${y}" fill="none" stroke="${P.pal.main}" stroke-width="4.4"/>`)
+        .join("");
+      return `${boyTop("#fff", stripes, P.g("dark"), P.g("cloth"), "#fff")}${collarSvg(P.g("cloth"))}`;
+    }
+    if (id === "bsport") {
+      return `${boyTop(P.g("cloth"), `<path d="M100 98 V162" ${ink(1.4)}/><path d="M74 128 Q100 136 126 128" fill="none" stroke="#fff" stroke-width="5"/>`, P.g("cloth"))}
+        ${mirrored(`<path d="M79 166 L78 228" stroke="#fff" stroke-width="3" fill="none"/>`)}${collarSvg("#fff")}`;
+    }
+    if (id === "bcepken") {
+      return `${legsSvg(P.g("dark"))}<path d="${TOP_D}" fill="${light}" ${ink()}/>
+        ${mirrored(`<path d="M84 91 C76 94 73 101 73 112 L72 142 Q82 146 90 142 L92 98Z" fill="${P.g("cloth")}" ${ink()}/><path d="M88 106 L87 138 M80 108 Q86 115 79 122 Q86 130 79 137" fill="none" stroke="#ffd43b" stroke-width="1.8"/>`)}
+        <path d="M72 146 Q100 154 128 146 L128 160 Q100 168 72 160Z" fill="${gold}" ${ink(1.2)}/>
+        ${buttons([114, 124, 134])}${armsSvg(light, P.g("cloth"))}`;
+    }
+    if (id === "brain") {
+      return `${legsSvg(P.g("dark"))}<path d="${TUNIC_D}" fill="${P.g("cloth")}" ${ink()}/>
+        <path d="M100 98 V194" ${ink(1.3)}/>${mirrored(`<rect x="74" y="158" width="17" height="14" rx="4" fill="${light}" ${ink(1.1)}/>`)}
+        ${[118, 134, 150].map((y) => `<circle cx="106" cy="${y}" r="2.6" fill="#1c7ed6" ${ink(1)}/>`).join("")}
+        ${armsSvg(P.g("cloth"), light)}${collarSvg(light)}`;
+    }
+    if (id === "bstar") return boyTop(P.g("cloth"), starAt(100, 132, 13, gold));
+    if (kind === "boy") {
+      return `${boyTop(P.g("cloth"), `<path d="M84 136 L116 136 L120 154 L80 154Z" fill="${light}" ${ink(1.2)}/>`)}
+        ${mirrored(`<path d="M94 99 V116" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`)}`;
+    }
+    return `${legsSvg(P.g("dark"))}<path d="${TUNIC_D}" fill="${P.g("cloth")}" ${ink()}/>
+      ${[[84, 168], [114, 172], [99, 184], [99, 156]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="#fff" opacity=".85"/>`).join("")}
+      ${buttons([116, 126, 136])}${armsSvg(P.g("cloth"), light)}${collarSvg(light)}`;
   }
 
   function flowerAt(x, y, petal, center) {
@@ -3005,31 +3043,62 @@
   function hatSvg(id, cx, cy) {
     const pal = P.pal;
     if (!id) return "";
+    if (HEAD_COVERS.includes(id)) {
+      const looks = {
+        scarf: { fill: tintHex(pal.main, 0.55), edge: tintHex(pal.main, 0.8) },
+        scarfFlower: { fill: "#fff4f7", edge: "#ffb3c6" },
+        yemeni: { fill: "#e8505b", edge: "#fff3bf" },
+      };
+      const { fill, edge } = looks[id];
+      const spots = [[-22, -18], [0, -29], [22, -18], [-29, 6], [29, 6], [-20, 38], [20, 38], [0, 46]];
+      let deco = "";
+      if (id === "scarfFlower") {
+        deco = spots
+          .map(([x, y], i) => `<g transform="translate(${cx + x} ${cy + y}) scale(.48)">${flowerAt(0, 0, i % 2 ? "#ff8fab" : "#b197fc", "#ffe066")}</g>`)
+          .join("");
+      }
+      if (id === "yemeni") {
+        deco = spots.map(([x, y]) => `<circle cx="${cx + x}" cy="${cy + y}" r="2.3" fill="#fff3bf"/>`).join("");
+        for (let i = 0; i < 9; i += 1) {
+          const a = Math.PI + (i * Math.PI) / 8;
+          deco += `<circle cx="${(cx + Math.cos(a) * 24.5).toFixed(1)}" cy="${(cy + 3 + Math.sin(a) * 26.5).toFixed(1)}" r="2.6" fill="${i % 2 ? "#63d6a0" : "#ffe066"}" ${ink(0.8)}/>`;
+        }
+      }
+      const outer = `M${cx} ${cy - 36} C${cx + 25} ${cy - 36} ${cx + 35} ${cy - 15} ${cx + 34} ${cy + 8} C${cx + 34} ${cy + 24} ${cx + 39} ${cy + 36} ${cx + 31} ${cy + 46} Q${cx} ${cy + 60} ${cx - 31} ${cy + 46} C${cx - 39} ${cy + 36} ${cx - 34} ${cy + 24} ${cx - 34} ${cy + 8} C${cx - 35} ${cy - 15} ${cx - 25} ${cy - 36} ${cx} ${cy - 36}Z`;
+      const face = `M${cx} ${cy - 21} C${cx - 16} ${cy - 21} ${cx - 23} ${cy - 10} ${cx - 23} ${cy + 4} C${cx - 23} ${cy + 19} ${cx - 13} ${cy + 29} ${cx} ${cy + 29} C${cx + 13} ${cy + 29} ${cx + 23} ${cy + 19} ${cx + 23} ${cy + 4} C${cx + 23} ${cy - 10} ${cx + 16} ${cy - 21} ${cx} ${cy - 21}Z`;
+      return `<path fill-rule="evenodd" d="${outer} ${face}" fill="${fill}" ${ink()}/>
+        <ellipse cx="${cx}" cy="${cy + 4}" rx="24.6" ry="26.6" fill="none" stroke="${edge}" stroke-width="2.4"/>
+        <path d="M${cx - 21} ${cy + 24} Q${cx - 8} ${cy + 40} ${cx + 16} ${cy + 41} M${cx + 23} ${cy + 24} Q${cx + 12} ${cy + 36} ${cx - 8} ${cy + 44}" fill="none" stroke="${shadeHex(fill, 0.72)}" stroke-width="1.6" stroke-linecap="round"/>${deco}`;
+    }
+    if (id === "takke") {
+      return `<path d="M${cx - 28} ${cy - 15} C${cx - 27} ${cy - 47} ${cx + 27} ${cy - 47} ${cx + 28} ${cy - 15} Q${cx} ${cy - 25} ${cx - 28} ${cy - 15}Z" fill="#fff" ${ink()}/>
+        <path d="M${cx - 27} ${cy - 21} Q${cx} ${cy - 31} ${cx + 27} ${cy - 21}" fill="none" stroke="#38a3a5" stroke-width="2.4" stroke-dasharray="4 3"/>
+        <path d="M${cx - 14} ${cy - 31} Q${cx - 9} ${cy - 36} ${cx - 2} ${cy - 37}" fill="none" stroke="#dbe4ea" stroke-width="2.4" stroke-linecap="round"/>`;
+    }
+    if (id === "cap") {
+      return `<path d="M${cx - 29} ${cy - 14} C${cx - 28} ${cy - 46} ${cx + 28} ${cy - 46} ${cx + 29} ${cy - 14} Q${cx} ${cy - 24} ${cx - 29} ${cy - 14}Z" fill="${P.g("cloth")}" ${ink()}/>
+        <path d="M${cx - 25} ${cy - 16} Q${cx} ${cy - 25} ${cx + 25} ${cy - 16} Q${cx + 22} ${cy - 8} ${cx} ${cy - 11} Q${cx - 22} ${cy - 8} ${cx - 25} ${cy - 16}Z" fill="${P.g("dark")}" ${ink(1.3)}/>
+        ${starAt(cx, cy - 28, 5, P.g("gold"))}`;
+    }
     if (id === "bow") {
       return `<path d="M${cx - 18} ${cy - 32} Q${cx - 18} ${cy - 42} ${cx - 4} ${cy - 34} Q${cx - 18} ${cy - 22} ${cx - 18} ${cy - 32}Z" fill="${P.g("cloth")}" ${ink()}/>
         <path d="M${cx + 18} ${cy - 32} Q${cx + 18} ${cy - 42} ${cx + 4} ${cy - 34} Q${cx + 18} ${cy - 22} ${cx + 18} ${cy - 32}Z" fill="${P.g("cloth")}" ${ink()}/>
         <circle cx="${cx}" cy="${cy - 32}" r="4.4" fill="${P.g("dark")}" ${ink(1.25)}/>`;
     }
     if (id === "fes") {
-      return `<rect x="${cx - 16}" y="${cy - 46}" width="32" height="16" rx="3" fill="#c92a2a" ${ink()}/>
-        <rect x="${cx - 14}" y="${cy - 44}" width="9" height="11" rx="2" fill="#fff" opacity=".18"/>
-        <rect x="${cx - 18}" y="${cy - 50}" width="36" height="5" rx="2" fill="#e03131" ${ink(1.2)}/>
-        <circle cx="${cx + 18}" cy="${cy - 48}" r="3.4" fill="#222" ${ink(1.1)}/>
-        <path d="M${cx + 20} ${cy - 46} Q${cx + 28} ${cy - 40} ${cx + 26} ${cy - 32}" fill="none" stroke="#222" stroke-width="2"/>`;
-    }
-    if (id === "yemeni") {
-      return `<path d="M${cx - 34} ${cy - 6} Q${cx} ${cy - 48} ${cx + 34} ${cy - 6} Q${cx} ${cy - 18} ${cx - 34} ${cy - 6}Z" fill="#fff" ${ink()}/>
-        <path d="M${cx - 34} ${cy - 6} Q${cx - 16} ${cy - 36} ${cx} ${cy - 32}" stroke="#e03131" stroke-width="8" fill="none"/>
-        <path d="M${cx + 34} ${cy - 6} Q${cx + 16} ${cy - 36} ${cx} ${cy - 32}" stroke="#e03131" stroke-width="8" fill="none"/>`;
+      return `<path d="M${cx - 25} ${cy - 18} L${cx - 19} ${cy - 46} Q${cx} ${cy - 50} ${cx + 19} ${cy - 46} L${cx + 25} ${cy - 18} Q${cx} ${cy - 27} ${cx - 25} ${cy - 18}Z" fill="#c92a2a" ${ink()}/>
+        <ellipse cx="${cx}" cy="${cy - 46}" rx="19" ry="3.6" fill="#e03131" ${ink(1.2)}/>
+        <path d="M${cx} ${cy - 46} Q${cx + 20} ${cy - 46} ${cx + 24} ${cy - 34} V${cy - 28}" fill="none" stroke="#222" stroke-width="2"/>
+        <path d="M${cx + 24} ${cy - 30} V${cy - 22}" stroke="#222" stroke-width="4.4" stroke-linecap="round"/>`;
     }
     if (id === "flowers") {
       return `${flowerAt(cx - 16, cy - 30, pal.main, "#fff")}${flowerAt(cx, cy - 36, pal.extra, "#f08c00")}${flowerAt(cx + 16, cy - 30, pal.light, pal.dark)}`;
     }
     if (id === "beanie") {
-      return `<path d="M${cx - 30} ${cy - 12} Q${cx} ${cy - 48} ${cx + 30} ${cy - 12}Z" fill="${P.g("cloth")}" ${ink()}/>
-        <path d="M${cx - 18} ${cy - 28} Q${cx - 8} ${cy - 40} ${cx} ${cy - 36}" stroke="#fff" stroke-width="3" fill="none" opacity=".28"/>
-        <rect x="${cx - 30}" y="${cy - 16}" width="60" height="7" rx="3" fill="${P.g("light")}" ${ink(1.2)}/>
-        <circle cx="${cx}" cy="${cy - 46}" r="6.3" fill="${P.g("gold")}" ${ink(1.2)}/>`;
+      return `<circle cx="${cx}" cy="${cy - 43}" r="6.3" fill="${P.g("gold")}" ${ink(1.2)}/>
+        <path d="M${cx - 30} ${cy - 12} C${cx - 31} ${cy - 49} ${cx + 31} ${cy - 49} ${cx + 30} ${cy - 12}Z" fill="${P.g("cloth")}" ${ink()}/>
+        <path d="M${cx - 18} ${cy - 28} Q${cx - 10} ${cy - 36} ${cx} ${cy - 36}" stroke="#fff" stroke-width="3" fill="none" opacity=".28"/>
+        <path d="M${cx - 31} ${cy - 19} Q${cx} ${cy - 26} ${cx + 31} ${cy - 19} L${cx + 31} ${cy - 10} Q${cx} ${cy - 17} ${cx - 31} ${cy - 10}Z" fill="${P.g("light")}" ${ink(1.2)}/>`;
     }
     if (id === "glasses") {
       return `<rect x="${cx - 24}" y="${cy - 8}" width="18" height="12" rx="3" fill="#74c0fc" fill-opacity=".2" ${ink(2.2)}/>
@@ -3040,61 +3109,38 @@
     return "";
   }
 
-  function shoeOne(kind, side) {
-    const pal = P.pal;
-    const k = kind === "slipper" ? "sandal" : kind;
-    const x = (n) => sideX(side, n);
-    const foot = `<path d="${footD(side)}" fill="${P.g("shoe")}" ${ink(1.7)}/>`;
-    const sole = `<ellipse cx="${x(68)}" cy="280" rx="16" ry="4.2" fill="#2b2118"/>`;
-    const shaft = `<path d="M${x(76)} 228 C${x(70)} 232 ${x(68)} 248 ${x(70)} 256 L${x(92)} 256 C${x(94)} 244 ${x(92)} 230 ${x(86)} 226Z" fill="${P.g("leather")}" ${ink(1.5)}/>`;
-    if (k === "sneakers") {
-      return `${sole}${foot}
-        <path d="M${x(52)} 270 C${x(50)} 274 ${x(54)} 278 ${x(62)} 278 C${x(58)} 272 ${x(54)} 270 ${x(52)} 270Z" fill="#fff" ${ink(1.2)}/>
-        <circle cx="${x(72)}" cy="262" r="1.6" fill="#fff" ${ink(0.9)}/>
-        <circle cx="${x(64)}" cy="266" r="1.6" fill="#fff" ${ink(0.9)}/>`;
-    }
-    if (k === "boots") {
-      return `${sole}${shaft}<path d="${footD(side)}" fill="${P.g("leather")}" ${ink(1.7)}/>
-        <rect x="${x(87) - 11}" y="248" width="22" height="4" rx="1" fill="#5c3d1a" ${ink(1.1)}/>`;
-    }
-    if (k === "maryjane") {
-      return `${sole}${foot}
-        <path d="M${x(62)} 258 Q${x(78)} 252 ${x(90)} 258" fill="none" stroke="${pal.light}" stroke-width="3.2" stroke-linecap="round"/>
-        <circle cx="${x(66)}" cy="258" r="1.8" fill="${P.g("gold")}" ${ink(1)}/>`;
-    }
-    if (k === "sandal") {
-      return `${sole}
-        <path d="M${x(88)} 256 Q${x(64)} 262 ${x(54)} 270" fill="none" stroke="${pal.main}" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M${x(80)} 268 L${x(58)} 274" stroke="${pal.main}" stroke-width="2.5" stroke-linecap="round"/>`;
-    }
-    if (k === "rain") {
-      return `${sole}<path d="M${x(76)} 228 C${x(70)} 232 ${x(68)} 248 ${x(70)} 256 L${x(92)} 256 C${x(94)} 244 ${x(92)} 230 ${x(86)} 226Z" fill="${P.g("rain")}" ${ink(1.5)}/>
-        <path d="${footD(side)}" fill="${P.g("rain")}" ${ink(1.7)}/>
-        <rect x="${x(87) - 11}" y="248" width="22" height="4" rx="1" fill="#fff" opacity=".55" ${ink(1.05)}/>`;
-    }
-    if (k === "yemeni") {
-      return `${sole}<path d="${footD(side)}" fill="#d9480f" ${ink(1.7)}/>
-        <path d="M${x(78)} 256 Q${x(62)} 264 ${x(56)} 272" stroke="${P.g("gold")}" stroke-width="1.7" fill="none"/>`;
-    }
-    return `<path d="${footD(side)}" fill="#fff" ${ink(1.7)}/>`;
-  }
-
   function shoesSvg(kind) {
     if (!kind) return "";
-    return `${shoeOne(kind, "L")}${shoeOne(kind, "R")}`;
+    const pal = P.pal;
+    const foot = (fill) => `<path d="${FOOT_D}" fill="${fill}" ${ink(1.7)}/>`;
+    const sole = (fill) => `<path d="M55 274 L96 274 L96 278 Q95 282 90 282 L62 282 Q55 281 55 274Z" fill="${fill}" ${ink(1.3)}/>`;
+    const shaft = (fill, band) => `<path d="M73 224 Q84 220 96 224 L95 250 L74 250Z" fill="${fill}" ${ink(1.5)}/>${foot(fill)}
+      <path d="M75 246 Q84 251 94 246 L94 250 Q84 255 75 250Z" fill="${fill}"/>
+      <path d="M72 223 Q84 219 97 223 L97 230 Q84 226 72 230Z" fill="${band}" ${ink(1.2)}/>`;
+    let art = "";
+    if (kind === "sneakers") {
+      art = `${foot(P.g("shoe"))}${sole("#fff")}<path d="M72 256 L80 260 M69 260 L77 264" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`;
+    } else if (kind === "boots") {
+      art = `${shaft(P.g("leather"), "#d9a05b")}${sole("#4a2e12")}`;
+    } else if (kind === "rain") {
+      art = `${shaft(P.g("rain"), "#fff3bf")}${sole("#e67700")}`;
+    } else if (kind === "maryjane") {
+      art = `<path d="${FOOT_D}" fill="#fff" ${ink()}/><path d="M60 262 C54 268 54 279 66 279 L89 279 C95 279 96 273 95 262 Q90 260 88 268 Q74 274 60 262Z" fill="${P.g("dark")}" ${ink(1.5)}/>
+        <path d="M66 259 Q80 262 95 258" fill="none" stroke="${pal.dark}" stroke-width="4"/><circle cx="72" cy="260" r="2.2" fill="${P.g("gold")}" ${ink(1)}/>`;
+    } else if (kind === "sandal") {
+      art = `${foot(P.g("limb"))}${sole("#b07a3a")}<path d="M60 262 Q70 266 72 277 M75 253 Q85 257 95 253" fill="none" stroke="${pal.dark}" stroke-width="4.4" stroke-linecap="round"/>`;
+    } else if (kind === "yemeni") {
+      art = `${foot("#d9480f")}${sole("#7a3e00")}<path d="M75 252 Q84 257 95 252 M66 260 Q72 264 72 272" fill="none" stroke="#ffd43b" stroke-width="2"/>`;
+    }
+    return mirrored(art);
   }
 
   function bagSvg(id) {
     const pal = P.pal;
-    if (!id || id === "nazar") return "";
+    if (!id) return "";
     if (id === "backpack") {
-      return `<path d="M62 108 Q58 118 58 148" fill="none" stroke="#4a3428" stroke-width="3.6" stroke-linecap="round"/>
-        <path d="M86 108 Q90 118 90 148" fill="none" stroke="#4a3428" stroke-width="3.6" stroke-linecap="round"/>
-        <rect x="60" y="120" width="6" height="36" rx="2" fill="${P.g("dark")}" ${ink(1.2)}/>
-        <rect x="56" y="118" width="32" height="40" rx="7" fill="${P.g("bag")}" ${ink()}/>
-        <rect x="62" y="126" width="20" height="12" rx="3" fill="${P.g("light")}" ${ink(1.2)}/>
-        <path d="M64 122 L80 122" stroke="#fff" stroke-width="1.6" opacity=".4"/>
-        <circle cx="72" cy="148" r="3.3" fill="${P.g("gold")}" ${ink(1.1)}/>`;
+      return `<rect x="54" y="98" width="92" height="74" rx="20" fill="${P.g("dark")}" ${ink()}/>
+        <rect x="58" y="102" width="84" height="66" rx="17" fill="${P.g("bag")}" opacity=".85"/>`;
     }
     if (id === "purse") {
       return `<path d="M128 108 Q162 108 158 188" fill="none" stroke="#4a3428" stroke-width="2.8" stroke-linecap="round"/>
@@ -3122,57 +3168,59 @@
         <ellipse cx="170" cy="184" rx="5" ry="9" fill="${P.g("dark")}" ${ink(1.15)}/>
         <rect x="142" y="178" width="16" height="6" rx="3" fill="${P.g("light")}" ${ink(1.1)}/>`;
     }
+    if (id === "basket") {
+      return `<path d="M140 184 C140 158 170 158 170 184" fill="none" stroke="#8a5a2b" stroke-width="3.6"/>
+        ${flowerAt(148, 180, "#ff8fab", "#ffe066")}${flowerAt(161, 179, "#fff", "#f08c00")}
+        <path d="M135 184 L175 184 L170 208 Q155 213 140 208Z" fill="#d9a05b" ${ink()}/>
+        <path d="M137 192 L173 192 M139 200 L171 200 M148 185 L149 209 M162 185 L161 209" stroke="#8a5a2b" stroke-width="1.5"/>`;
+    }
     return "";
   }
 
-  function nazarSvg() {
-    return `<circle cx="100" cy="128" r="8.8" fill="${P.g("nazar")}" ${ink()}/>
-      <circle cx="100" cy="128" r="5.5" fill="#fff"/>
-      <circle cx="100" cy="128" r="3.3" fill="${P.g("nazar")}"/>
-      <circle cx="100" cy="128" r="1.5" fill="#222"/>
-      <circle cx="97.5" cy="125.5" r="1.5" fill="#fff" opacity=".55"/>`;
+  function backpackStraps() {
+    const d = "M82 92 Q76 116 78 142";
+    return mirrored(`<path d="${d}" fill="none" stroke="#4a3428" stroke-width="7.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${P.pal.dark}" stroke-width="4.6" stroke-linecap="round"/>`);
+  }
+
+  // Örtü takılıyken saç hiç çizilmez.
+  function headGroup(doll, hairId, hat, big = true) {
+    const { x, y } = KID_HEAD;
+    const covered = HEAD_COVERS.includes(hat);
+    const art = `${covered ? "" : hairBack(hairId, P.hair, x, y)}${headSvg(P.skin, P.eye, x, y, doll.kind === "girl")}${
+      covered ? "" : hairFront(hairId, P.hair, x, y)
+    }${hatSvg(hat, x, y)}`;
+    return big ? `<g transform="translate(100 96) scale(1.26) translate(-100 -88)">${art}</g>` : art;
+  }
+
+  function feetSvg(kind) {
+    const socks = kind ? "" : mirrored(`<path d="${FOOT_D}" fill="#fff" ${ink()}/><path d="M75 251 Q84 255 95 251" fill="none" stroke="${P.pal.main}" stroke-width="2.4"/>`);
+    return `<g transform="translate(0 -22)">${socks}${shoesSvg(kind)}</g>`;
   }
 
   function dollArtSvg() {
     const doll = currentDoll();
-    const skin = doll.skin;
-    const shirt = doll.onesie;
-    const hair = wornHairColor();
-    const eyes = wornEyes();
-    const style = wornHair();
     const wear = state.dress.wear;
-    const cx = KID_HEAD.x;
-    const cy = KID_HEAD.y;
-    const dressed = Boolean(wear.dress);
     const bag = wear.bag;
-    beginPaint(skin, hair, shirt, eyes);
+    beginPaint(doll.skin, wornHairColor(), doll.onesie, wornEyes());
+    const feet = feetSvg(wear.shoes);
+    const outfit = outfitSvg(wear.dress, doll.kind);
+    const longDress = doll.kind === "girl" && wear.dress;
     return svgWrap(
-      "0 0 200 300",
-      `${P.defs}<ellipse cx="100" cy="286" rx="48" ry="8" fill="#5a3228" opacity=".18"/>
-      ${hairBack(style, hair, cx, cy)}
-      ${bag === "backpack" ? bagSvg("backpack") : ""}
-      ${kidBody(shirt, skin, dressed, true)}
-      ${dressSvg(wear.dress)}
-      ${handsSvg()}
-      ${shoesSvg(wear.shoes)}
-      ${headSvg(skin, eyes, cx, cy)}
-      ${hairFront(style, hair, cx, cy)}
-      ${hatSvg(wear.hat, cx, cy)}
-      ${bag && bag !== "backpack" && bag !== "nazar" ? bagSvg(bag) : ""}
-      ${bag === "nazar" ? nazarSvg() : ""}`,
+      "14 -26 172 296",
+      `${P.defs}<ellipse cx="100" cy="259" rx="52" ry="7" fill="#5a3228" opacity=".18"/>
+      ${bag === "backpack" ? bagSvg(bag) : ""}
+      ${longDress ? feet + outfit : outfit + feet}
+      ${bag === "backpack" ? backpackStraps() : ""}
+      ${headGroup(doll, wornHair(), wear.hat)}
+      ${bag === "backpack" ? "" : bagSvg(bag)}`,
       "doll-svg"
     );
   }
 
   function miniFaceSvg(doll) {
-    const hx = KID_HEAD.x;
-    const hy = KID_HEAD.y;
-    beginPaint(doll.skin, doll.hair, doll.onesie, "#5c3317");
-    return svgWrap(
-      "52 8 96 92",
-      `${P.defs}${hairBack(doll.hairStyle, doll.hair, hx, hy)}${headSvg(doll.skin, "#5c3317", hx, hy)}${hairFront(doll.hairStyle, doll.hair, hx, hy)}`,
-      "mini-svg"
-    );
+    const wear = state.dress.wears[doll.id] || defaultWear(doll);
+    beginPaint(doll.skin, wear.hairColor || doll.hair, doll.onesie, wear.eyes || "#5c3317", wear.dress);
+    return svgWrap("52 6 96 96", `${P.defs}${headGroup(doll, wear.hair || doll.hairStyle, wear.hat, false)}`, "mini-svg");
   }
 
   function noneMark() {
@@ -3181,40 +3229,17 @@
   }
 
   function itemPreviewHtml(cat, item) {
-    const id = item.id || "none";
     const doll = currentDoll();
-    const hair = wornHairColor();
-    const eyes = wornEyes();
-    const hx = KID_HEAD.x;
-    const hy = KID_HEAD.y;
-    beginPaint(doll.skin, hair, doll.onesie, eyes);
-    const defs = P.defs;
-    if (cat === "hair") {
-      return `<span class="pv-svg-wrap">${svgWrap("32 0 136 150", `${defs}${hairBack(id, hair, hx, hy)}${headSvg(doll.skin, eyes, hx, hy)}${hairFront(id, hair, hx, hy)}`)}</span>`;
-    }
-    if (cat === "dress") {
-      const inner =
-        id === "none"
-          ? `${kidBody(doll.onesie, doll.skin, false)}${handsSvg()}`
-          : `${kidBody(doll.onesie, doll.skin, true)}${dressSvg(id)}${handsSvg()}`;
-      return `<span class="pv-svg-wrap">${svgWrap("28 86 144 210", `${defs}${inner}`)}</span>`;
-    }
-    if (cat === "hat") {
-      if (id === "none") return `<span class="pv-svg-wrap">${svgWrap("0 0 64 64", noneMark())}</span>`;
-      return `<span class="pv-svg-wrap">${svgWrap("48 0 104 86", `${defs}${hairBack(wornHair(), hair, hx, hy)}${headSvg(doll.skin, eyes, hx, hy)}${hairFront(wornHair(), hair, hx, hy)}${hatSvg(id, hx, hy)}`)}</span>`;
-    }
-    if (cat === "shoes") {
-      const kind = id === "none" ? "" : id;
-      return `<span class="pv-svg-wrap">${svgWrap("40 230 120 60", `${defs}${kidFigure()}${shoesSvg(kind)}`)}</span>`;
-    }
-    if (cat === "bag") {
-      if (id === "none") return `<span class="pv-svg-wrap">${svgWrap("0 0 64 64", noneMark())}</span>`;
-      if (id === "nazar") return `<span class="pv-svg-wrap">${svgWrap("86 114 28 28", `${defs}${nazarSvg()}`)}</span>`;
-      if (id === "backpack") return `<span class="pv-svg-wrap">${svgWrap("50 104 42 60", `${defs}${bagSvg(id)}`)}</span>`;
-      if (id === "sport") return `<span class="pv-svg-wrap">${svgWrap("120 154 56 46", `${defs}${bagSvg(id)}`)}</span>`;
-      return `<span class="pv-svg-wrap">${svgWrap("126 158 50 58", `${defs}${bagSvg(id)}`)}</span>`;
-    }
-    return "";
+    const id = item.id;
+    const wrap = (box, inner) => `<span class="pv-svg-wrap">${svgWrap(box, inner)}</span>`;
+    if (!id && (cat === "hat" || cat === "bag")) return wrap("6 6 52 52", noneMark());
+    beginPaint(doll.skin, wornHairColor(), doll.onesie, wornEyes(), cat === "dress" ? id : undefined);
+    if (cat === "hair") return wrap("44 0 112 128", `${P.defs}${headGroup(doll, id, "", false)}`);
+    if (cat === "hat") return wrap("52 -2 96 110", `${P.defs}${headGroup(doll, wornHair(), id, false)}`);
+    if (cat === "dress") return wrap("36 86 128 160", `${P.defs}${outfitSvg(id, doll.kind)}`);
+    if (cat === "shoes") return wrap("48 200 104 66", `${P.defs}${feetSvg(id)}`);
+    const box = { backpack: "44 88 112 90", sport: "120 150 60 50" }[id] || "126 154 54 62";
+    return wrap(box, `${P.defs}${bagSvg(id)}${id === "backpack" ? backpackStraps() : ""}`);
   }
 
   function dollHtml(doll, extraClass = "") {
@@ -3248,14 +3273,14 @@
       const on = cat.id === state.dress.cat ? "on" : "";
       return `<button type="button" class="dress-tab ${on}" data-cat="${cat.id}" role="tab" aria-selected="${
         cat.id === state.dress.cat
-      }"><span aria-hidden="true">${cat.emoji}</span>${cat.label}</button>`;
+      }"><span aria-hidden="true">${(currentDoll().kind === "boy" && cat.boyEmoji) || cat.emoji}</span>${cat.label}</button>`;
     }).join("");
   }
 
   function renderDressItems() {
     const cat = state.dress.cat;
     const current = cat === "hair" ? wornHair() : state.dress.wear[cat] || "";
-    $("dress-items").innerHTML = DRESS_ITEMS[cat]
+    $("dress-items").innerHTML = dollItems(cat)
       .map((item) => {
         const on = item.id === current ? "on" : "";
         return `<button type="button" class="dress-item ${on}" data-item="${item.id}">
@@ -3311,6 +3336,8 @@
     if (!item) return;
     if (cat === "hair") {
       state.dress.wear.hair = item.id;
+      // Örtünün altındaki saç görünmez; saç seçilince örtü çıkar.
+      if (HEAD_COVERS.includes(state.dress.wear.hat)) state.dress.wear.hat = "";
     } else if (state.dress.wear[cat] === item.id) {
       state.dress.wear[cat] = "";
     } else {
@@ -3318,13 +3345,14 @@
     }
     saveDress();
     renderDressBaby();
+    renderDressBabies();
     renderDressItems();
     if (cat === "hair" || state.dress.wear[cat]) showDressCheer();
   }
 
   function randomOutfit() {
     const pick = (cat) => {
-      const items = DRESS_ITEMS[cat].filter((entry) => entry.id);
+      const items = dollItems(cat).filter((entry) => entry.id);
       return items[Math.floor(Math.random() * items.length)].id;
     };
     state.dress.wear = {
@@ -3409,6 +3437,7 @@
       if (!btn) return;
       playTapSound();
       state.dress.babyId = btn.dataset.baby;
+      state.dress.wear = state.dress.wears[state.dress.babyId];
       saveDress();
       renderDress();
     });
@@ -3429,6 +3458,7 @@
       state.dress.wear[btn.dataset.kind] = btn.dataset.swatch;
       saveDress();
       renderDressBaby();
+      renderDressBabies();
       renderDressSwatches();
       renderDressItems();
     });

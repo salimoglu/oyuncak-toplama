@@ -4625,3 +4625,191 @@ h2 {
     animation: none;
   }
 }
+
+/* ---------- Çocuk giydirme: yerleşim ---------- */
+.dress-studio {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dress-rack {
+  min-width: 0;
+}
+
+.dress-tab {
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.dress-item {
+  padding: 6px 4px;
+}
+
+.dress-item strong {
+  font-size: 0.85rem;
+  line-height: 1.1;
+}
+
+.swatch {
+  width: 34px;
+  height: 34px;
+}
+
+.dress .doll.stage {
+  width: 100%;
+  max-width: 94%;
+}
+
+.dress .doll-frame {
+  flex: 1;
+  height: auto;
+  position: relative;
+}
+
+.dress .doll-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (orientation: landscape) {
+  .dress-studio {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 46%);
+  }
+
+  .dress-tray {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    grid-auto-rows: minmax(110px, 1fr);
+    align-content: stretch;
+    min-height: 0;
+  }
+
+  .dress-item {
+    min-height: 0;
+  }
+
+  .dress .pv-svg-wrap {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    position: relative;
+  }
+
+  .dress .pv-svg-wrap svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 600px) {
+  .dress-tray {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(150px, 1fr);
+  }
+
+  .dress-tab {
+    font-size: 0.95rem;
+    min-height: 52px;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 621px) {
+  .dress-item {
+    flex-basis: 128px;
+    width: 128px;
+    min-height: 150px;
+  }
+
+  .dress .pv-svg-wrap,
+  .dress .pv-svg-wrap svg {
+    width: 110px;
+    height: 104px;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 620px) {
+  .dress-swatches {
+    gap: 4px;
+  }
+
+  .dress .swatch {
+    width: 24px;
+    height: 24px;
+  }
+
+  .swatch-label {
+    display: none;
+  }
+
+  .dress-faces-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .dress-faces {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 2px;
+  }
+
+  .dress-face {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .dress-surprise {
+    position: absolute;
+    right: 20px;
+    top: 14px;
+    z-index: 3;
+  }
+
+  .dress-studio {
+    position: relative;
+  }
+
+  .dress-cheer {
+    left: 12px;
+    transform: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  .dress-rack {
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .dress-tab {
+    min-height: 38px;
+    font-size: 0.75rem;
+    gap: 2px;
+  }
+
+  .dress-faces {
+    gap: 4px;
+  }
+
+  .swatch {
+    width: 26px;
+    height: 26px;
+  }
+
+  .dress-swatches {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .swatch-label {
+    display: none;
+  }
+
+  .swatch[data-kind="eyes"]:nth-of-type(8) {
+    margin-left: 12px;
+  }
+}
