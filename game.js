@@ -1,6 +1,6 @@
 (() => {
   // Sürüm 0.1 ile başlar; 0.2 … 0.99 sonrası 1.0 olur.
-  const GAME_VERSION = window.__OT_VERSION || "0.67";
+  const GAME_VERSION = window.__OT_VERSION || "0.68";
 
   const MAX_CODE = 6;
   const STEP_MS = 420;
@@ -441,6 +441,11 @@
       lastTick: Date.now(),
       verified: false,
       pendingLimit: null,
+      mode: "limits",
+      visit: 0,
+      ask: null,
+      gateUser: null,
+      approveNext: false,
     },
   };
 
@@ -1970,40 +1975,91 @@
     el.textContent = text;
   }
 
-  function renderParentModal() {
-    const gated = !state.parent.verified;
-    const pending = state.parent.pendingLimit;
-    const goal = timeIsUp()
-      ? "Devam etmek"
-      : pending === null
-        ? "Süreyi değiştirmek"
-        : pending
-          ? `Süreyi ${pending} dk yapmak`
-          : "Süreyi kaldırmak";
-    const google = state.user?.via === "google";
-    $("parent-title").textContent = gated ? "Ebeveyn" : "Süre";
-    $("parent-hint").textContent = gated
-      ? google
-        ? `${goal} için Gmail ile onayla.`
-        : `${goal} için aile şifresini yaz.`
-      : "Bugün ne kadar oynasın?";
-    $("parent-user").textContent = state.user?.email || state.user?.name || "";
-    $("parent-pin-form").hidden = !gated || google;
-    $("parent-google").hidden = !gated || !google;
-    $("parent-cancel").hidden = !gated;
-    $("parent-limits").hidden = gated;
-    $("parent-actions").hidden = gated;
-    document.querySelectorAll(".limit-btn").forEach((btn) => {
-      btn.classList.toggle("on", Number(btn.dataset.limit) === state.parent.limit);
-    });
-    if (gated && !google) {
-      $("parent-pin").value = "";
-      setParentPinError("");
-      setTimeout(() => $("parent-pin").focus(), 50);
+  // Ebeveyn PIN'i cihaza aittir; bu cihazdaki bütün hesapları korur.
+  const PIN_KEY = "ot-pin";
+
+  function readPin() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PIN_KEY) || "null");
+      return saved?.hash && saved?.salt ? saved : null;
+    } catch (err) {
+      return null;
     }
   }
 
-  // Süre her zaman şifreyle değişir. pending: hesap menüsünde seçilen dakika.
+  async function savePin(pin) {
+    const salt = hexFromBuffer(crypto.getRandomValues(new Uint8Array(8)));
+    const hash = await hashSecret(pin, salt);
+    localStorage.setItem(PIN_KEY, JSON.stringify({ salt, hash, fails: 0, until: 0 }));
+  }
+
+  async function checkPin(pin) {
+    const saved = readPin();
+    if (!saved) throw new Error("PIN bulunamadı. Sayfayı yenile.");
+    const left = Number(saved.until || 0) - Date.now();
+    if (left > 0) throw new Error(`Çok deneme oldu. ${Math.ceil(left / 1000)} saniye bekle.`);
+    // Her 5 yanlışta bir bekletir. Deneme, sonuç beklenmeden sayılır.
+    saved.fails = Number(saved.fails || 0) + 1;
+    saved.until = saved.fails % 5 === 0 ? Date.now() + (saved.fails >= 10 ? 5 : 1) * 60 * 1000 : 0;
+    localStorage.setItem(PIN_KEY, JSON.stringify(saved));
+    if ((await hashSecret(pin, saved.salt)) !== saved.hash) throw new Error("PIN uyuşmadı.");
+    localStorage.setItem(PIN_KEY, JSON.stringify({ ...saved, fails: 0, until: 0 }));
+  }
+
+  function parentGoal() {
+    const { ask, pendingLimit } = state.parent;
+    if (ask) return ask.goal;
+    if (timeIsUp()) return "Devam etmek";
+    if (pendingLimit === null) return "Süreyi değiştirmek";
+    return pendingLimit ? `Süreyi ${pendingLimit} dk yapmak` : "Süreyi kaldırmak";
+  }
+
+  // mode: "account" hesap onayı, "pin" PIN sorma, "setpin" PIN belirleme, "limits" süre seçimi
+  function setParentMode(mode) {
+    state.parent.mode = mode;
+    state.parent.visit += 1;
+    setParentPinError("");
+    renderParentModal();
+  }
+
+  function renderParentModal() {
+    const { mode } = state.parent;
+    const google = state.user?.via === "google";
+    const goal = parentGoal();
+    const typing = mode === "pin" || mode === "setpin" || (mode === "account" && !google);
+    const hints = {
+      account: `${goal} için ${google ? "Gmail ile onayla" : "hesap şifresini yaz"}. Sonra ebeveyn PIN'i belirlenecek.`,
+      pin: `${goal} için ebeveyn PIN'ini yaz.`,
+      setpin: "4 haneli bir PIN belirle. Çocuk görmeden yaz.",
+      limits: "Bugün ne kadar oynasın?",
+    };
+    $("parent-title").textContent = { setpin: "Ebeveyn PIN'i", limits: "Süre" }[mode] || "Ebeveyn";
+    $("parent-hint").textContent = hints[mode];
+    $("parent-user").textContent = state.user?.email || state.user?.name || "";
+    $("parent-pin-form").hidden = !typing;
+    $("parent-google").hidden = !(mode === "account" && google);
+    $("parent-forgot").hidden = mode !== "pin";
+    $("parent-cancel").hidden = mode === "limits";
+    $("parent-limits").hidden = mode !== "limits";
+    $("parent-actions").hidden = mode !== "limits";
+    $("parent-change-pin").hidden = mode !== "limits";
+    document.querySelectorAll(".limit-btn").forEach((btn) => {
+      btn.classList.toggle("on", Number(btn.dataset.limit) === state.parent.limit);
+    });
+    if (!typing) return;
+    const digits = mode !== "account";
+    $("parent-pin-label").textContent = digits ? "PIN" : "Şifre";
+    $("parent-pin2-field").hidden = mode !== "setpin";
+    $("parent-pin2").required = mode === "setpin";
+    $("parent-pin").inputMode = digits ? "numeric" : "text";
+    $("parent-pin").maxLength = digits ? 4 : 32;
+    $("parent-pin-form").querySelector("button").textContent = mode === "setpin" ? "Kaydet" : "Aç";
+    $("parent-pin").value = "";
+    $("parent-pin2").value = "";
+    setTimeout(() => $("parent-pin").focus(), 50);
+  }
+
+  // Süre her zaman ebeveyn onayıyla değişir. pending: hesap menüsünde seçilen dakika.
   function openParentModal(pending = null) {
     if (!state.user) {
       show("login");
@@ -2013,8 +2069,28 @@
     closeAccountMenu();
     state.parent.verified = false;
     state.parent.pendingLimit = pending;
-    renderParentModal();
+    setParentMode(readPin() ? "pin" : "account");
     $("parent-modal").hidden = false;
+  }
+
+  // PIN sorar; doğruysa true, vazgeçilirse false döner.
+  function askPin(goal) {
+    closeParentModal();
+    return new Promise((resolve) => {
+      state.parent.ask = { goal, resolve };
+      setParentMode("pin");
+      $("parent-modal").hidden = false;
+    });
+  }
+
+  function forgotPin() {
+    if (!state.user) {
+      setParentPinError("Önce bu cihazdaki kendi hesabınla gir. PIN oradan yenilenir.");
+    } else if (state.user.via === "google") {
+      setParentPinError("Gmail hesabında PIN buradan sıfırlanamaz. Tarayıcı ayarlarından bu sitenin verilerini silmen gerekir.");
+    } else {
+      setParentMode("account");
+    }
   }
 
   function confirmParentModal() {
@@ -2022,14 +2098,12 @@
   }
 
   function parentVerified() {
-    // Onay beklerken pencere kapatıldıysa sayılmaz.
-    if ($("parent-modal").hidden) return;
     const pending = state.parent.pendingLimit;
     state.parent.verified = true;
     state.parent.pendingLimit = null;
     if (pending === null) {
       playTapSound();
-      renderParentModal();
+      setParentMode("limits");
       return;
     }
     setParentLimit(pending);
@@ -2050,7 +2124,7 @@
       if (wasLocked) closeParentModal();
     } else {
       lockPlayTime();
-      if (!$("parent-modal").hidden) renderParentModal();
+      if (!$("parent-modal").hidden) setParentMode("limits");
     }
     markAccountTimes();
     renderTimeLeft();
@@ -2058,12 +2132,17 @@
   }
 
   function closeParentModal() {
+    const ask = state.parent.ask;
+    state.parent.ask = null;
+    state.parent.visit += 1;
     state.parent.verified = false;
     state.parent.pendingLimit = null;
     $("parent-pin").value = "";
     setParentPinError("");
+    $("parent-pin2").value = "";
     $("parent-modal").hidden = true;
-    if (timeIsUp()) lockPlayTime();
+    if (state.user && timeIsUp()) lockPlayTime();
+    ask?.resolve(false);
   }
 
   async function checkLocalPass(name, pass) {
@@ -2101,17 +2180,47 @@
   async function submitParentPin(event) {
     event.preventDefault();
     setParentPinError("");
+    const { mode } = state.parent;
+    const value = $("parent-pin").value;
+    // Onay beklerken pencere kapanır ya da değişirse sonuç sayılmaz.
+    const visit = (state.parent.visit += 1);
+    const stale = () => visit !== state.parent.visit;
     try {
-      await verifyParentPassword($("parent-pin").value);
-      $("parent-pin").value = "";
-      parentVerified();
+      if (mode === "account") {
+        await verifyParentPassword(value);
+        if (stale()) return;
+        playTapSound();
+        setParentMode("setpin");
+      } else if (mode === "setpin") {
+        if (!/^[0-9]{4}$/.test(value)) throw new Error("PIN 4 rakam olsun.");
+        if (value !== $("parent-pin2").value) throw new Error("PIN'ler aynı değil.");
+        await savePin(value);
+        if (stale()) return;
+        parentVerified();
+      } else {
+        await checkPin(value);
+        if (stale()) return;
+        const ask = state.parent.ask;
+        if (ask) {
+          state.parent.ask = null;
+          closeParentModal();
+          ask.resolve(true);
+        } else {
+          parentVerified();
+        }
+      }
     } catch (err) {
+      if (stale()) return;
+      $("parent-pin").value = "";
+      $("parent-pin2").value = "";
+      $("parent-pin").focus();
       setParentPinError(err.message || "Şifre uyuşmadı.");
     }
   }
 
   async function confirmParentGoogle() {
     setParentPinError("");
+    const visit = (state.parent.visit += 1);
     $("parent-google").textContent = "Gmail açılıyor…";
     try {
       initFirebase();
@@ -2124,9 +2233,11 @@
         const cred = await firebase.auth().signInWithPopup(provider);
         if (cred.user.uid !== state.user.id) throw new Error("Başka bir Gmail seçildi.");
       }
-      parentVerified();
+      if (visit !== state.parent.visit) return;
+      playTapSound();
+      setParentMode("setpin");
     } catch (err) {
-      setParentPinError(friendlyAuthError(err));
+      if (visit === state.parent.visit) setParentPinError(friendlyAuthError(err));
     } finally {
       $("parent-google").textContent = "Gmail ile onayla";
     }
@@ -2255,7 +2366,32 @@
     renderTimeLeft();
   }
 
+  // PIN varken, bu cihazda hiç kullanılmamış hesap süresiz oynamasın diye PIN ister.
+  async function gateUser(user) {
+    if (state.parent.gateUser) {
+      state.parent.gateUser = user;
+      return;
+    }
+    state.parent.gateUser = user;
+    if (state.screen !== "login") show("login");
+    const ok = await askPin("Bu cihaza yeni hesap eklemek");
+    const next = state.parent.gateUser;
+    state.parent.gateUser = null;
+    if (!ok) {
+      logoutUser();
+      return;
+    }
+    state.parent.approveNext = true;
+    enterApp(next);
+  }
+
   function enterApp(user) {
+    const known = localStorage.getItem(`ot-parent-${user.id}`) !== null;
+    if (readPin() && !known && !state.parent.approveNext) {
+      gateUser(user);
+      return;
+    }
+    state.parent.approveNext = false;
     state.user = user;
     localStorage.setItem("ot-session-user", JSON.stringify(user));
     loadParentSettings();
@@ -2333,6 +2469,10 @@
     try {
       if (state.authMode === "register") {
         if (pass !== pass2) throw new Error("Şifreler aynı değil.");
+        if (readPin()) {
+          if (!(await askPin("Yeni hesap açmak"))) return;
+          state.parent.approveNext = true;
+        }
         let user;
         if (firebaseOn()) {
           try {
@@ -2362,6 +2502,7 @@
       playTapSound();
       enterApp(user);
     } catch (err) {
+      state.parent.approveNext = false;
       setLoginError(err.message || "Giriş olmadı.");
     }
   }
@@ -3503,6 +3644,8 @@
     $("btn-parent-play").addEventListener("click", () => openParentModal());
     $("btn-parent-lock").addEventListener("click", () => openParentModal());
     $("parent-cancel").addEventListener("click", closeParentModal);
+    $("parent-forgot").addEventListener("click", forgotPin);
+    $("parent-change-pin").addEventListener("click", () => setParentMode("setpin"));
     $("parent-ok").addEventListener("click", confirmParentModal);
     $("parent-pin-form").addEventListener("submit", submitParentPin);
     $("parent-google").addEventListener("click", confirmParentGoogle);

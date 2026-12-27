@@ -946,6 +946,10 @@ h2 {
   gap: 6px;
 }
 
+#parent-pin-form .login-field[hidden] {
+  display: none;
+}
+
 #parent-pin-form .login-field span {
   font-size: 0.95rem;
   font-weight: 700;
